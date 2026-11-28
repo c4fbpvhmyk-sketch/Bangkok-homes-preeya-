@@ -115,6 +115,8 @@ const D={
 "Try Ari, condo, 2 bed…":["ลองพิมพ์ อารีย์ คอนโด 2 ห้องนอน…","试试：Ari、公寓、两室…"],"Search keyword":["คำค้นหา","关键词"],"Search condo name, area, developer or station":["ค้นหาชื่อคอนโด ย่าน ผู้พัฒนา หรือสถานี","搜索公寓名称、区域、开发商或车站"],"e.g. 20,000/month":["เช่น 20,000/เดือน","如 20,000/月"],"e.g. the building you are interested in":["เช่น อาคารที่คุณสนใจ","如您感兴趣的楼盘"],"Area, budget, move-in date, or a listing reference":["ย่าน งบ วันเข้าอยู่ หรือรหัสประกาศ","区域、预算、入住日期或房源编号"],"Search district":["ค้นหาเขต","搜索区域"],"e.g. Bright 1-bed condo near BTS Ari":["เช่น คอนโด 1 ห้องนอน สว่าง ใกล้ BTS อารีย์","如：BTS Ari 附近明亮一室公寓"],
 // toasts
 "Saved. Find it under Listings › Saved.":["บันทึกแล้ว ดูได้ที่ ประกาศ › ที่บันทึก","已收藏，可在 房源 › 收藏 中查看。"],"Removed from saved.":["ลบออกจากที่บันทึกแล้ว","已取消收藏。"],"Bundle quote copied.":["คัดลอกใบเสนอราคาแล้ว","已复制套餐报价。"],"Client quote copied. Cost and markup are not included.":["คัดลอกใบเสนอราคาแล้ว","已复制报价。"],
+"Popular neighbourhoods":["ย่านยอดนิยม","热门街区"],"Every area in Bangkok, from Sukhumvit to the riverside.":["ทุกย่านในกรุงเทพฯ ตั้งแต่สุขุมวิทถึงริมแม่น้ำ","曼谷各个区域，从素坤逸到河畔。"],"Live near BTS and MRT":["อยู่ใกล้ BTS และ MRT","住在 BTS 和 MRT 附近"],"Condos within 1 km of the station.":["คอนโดในระยะ 1 กม. จากสถานี","距车站 1 公里内的公寓。"],"Photo: Wikimedia Commons":["ภาพ: Wikimedia Commons","图片：Wikimedia Commons"],"Location":["ทำเล","位置"],"Open in Google Maps":["เปิดใน Google Maps","在 Google 地图中打开"],"Location is approximate.":["ตำแหน่งโดยประมาณ","位置为近似值。"],"Photo credits":["เครดิตภาพ","图片来源"],"Zone":["โซน","区域"],
+"Area and station photos come from Wikimedia Commons and are used under their free licences (mostly Creative Commons BY-SA). Tap a photo's name to see its author and licence.":["ภาพย่านและสถานีมาจาก Wikimedia Commons ใช้ภายใต้สัญญาอนุญาตเสรี (ส่วนใหญ่เป็น Creative Commons BY-SA) แตะชื่อภาพเพื่อดูผู้ถ่ายและสัญญาอนุญาต","区域和车站图片来自 Wikimedia Commons，按其自由许可使用（多为 CC BY-SA）。点击图片名称查看作者和许可。"],
 "Show cost and markup (team only)":["แสดงต้นทุนและกำไร (เฉพาะทีม)","显示成本和加价（仅限团队）"],"Client view: only products and prices are visible.":["มุมมองลูกค้า: เห็นเฉพาะสินค้าและราคา","客户视图：仅显示物品和价格。"],"latitude, longitude":["ละติจูด, ลองจิจูด","纬度, 经度"],"e.g. 8, 77, 511":["เช่น 8, 77, 511","如 8、77、511"],"Condo index, Sep 2026":["ดัชนีคอนโด ก.ย. 2026","公寓指数，2026 年 9 月"],
 "Thanks! We'll contact you soon.":["ขอบคุณค่ะ เราจะติดต่อกลับเร็วๆ นี้","谢谢！我们会尽快联系您。"]
 };
@@ -138,7 +140,7 @@ const P=[ // patterns: [regex, thai, chinese]; $1.. are kept, ‹1› is transla
 [/^(.+) · (\d+) projects?$/,"$1 · $2 โครงการ","$1 · $2 个项目"],[/^(\d+) projects?$/,"$1 โครงการ","$1 个项目"],
 [/^Foreign owned (\d+)%$/,"ต่างชาติถือครอง $1%","外国人已持有 $1%"],[/^Foreign quota free (\d+)%$/,"โควต้าต่างชาติว่าง $1%","外国人配额剩余 $1%"],[/^Thai quota (\d+)%$/,"โควต้าไทย $1%","泰国人配额 $1%"],
 [/^(\d+) spaces$/,"$1 คัน","$1 个车位"],[/^(\d+) parking spaces for (\d+) units, so about$/,"ที่จอด $1 คัน สำหรับ $2 ห้อง คิดเป็นประมาณ","$2 户共 $1 个车位，约"],
-[/^Nearest station (.+)$/,"สถานีใกล้สุด $1","最近车站 $1"],[/^(\d+) bed plus$/,"$1 ห้องนอน + ห้องเล็ก","$1 室加书房"],
+[/^Nearest station (.+)$/,"สถานีใกล้สุด $1","最近车站 $1"],[/^Used for: (.+)$/,"ใช้สำหรับ: $1","用于：$1"],[/^Bus (\d+)$/,"รถเมล์สาย $1","$1 路公交"],[/^(\d+) bed plus$/,"$1 ห้องนอน + ห้องเล็ก","$1 室加书房"],
 [/^Weekly · (.+)$/,"รายสัปดาห์ · $1","每周 · $1"],[/^Every 2 weeks · (.+)$/,"ทุก 2 สัปดาห์ · $1","每两周 · $1"],[/^Monthly · (.+)$/,"รายเดือน · $1","每月 · $1"],
 [/^(.+) x(\d+)$/,"‹1› x$2","‹1› x$2"]
 ];
