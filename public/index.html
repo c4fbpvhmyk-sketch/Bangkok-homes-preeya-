@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bangkok Homes & Makeovers</title>
+<title>Bangkok Homes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -201,6 +201,8 @@ footer .fine b{color:var(--ink)}
 @media(max-width:520px){.brand{font-size:17px}.lang button{padding:4px 8px}#cur{max-width:84px}}
 
 /* v7 portal layout and photos */
+.heroimg{position:relative;aspect-ratio:4/3.4;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#f7a8cb,#b0125f);box-shadow:0 24px 50px -24px rgba(176,18,95,.55)}.heroimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hcard{position:absolute;left:16px;bottom:16px;background:var(--bg);border-radius:14px;padding:10px 16px;display:grid;box-shadow:0 10px 30px -12px rgba(0,0,0,.35)}.hcard b{font-size:22px;color:var(--deep)}.hcard span{font-size:13px;color:var(--mut)}
 .pk .ph img{position:absolute;inset:0}.insp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.insp .ph{border-radius:12px;background:linear-gradient(160deg,#fde3ee,#f7b5d1)}.insp .ph img{position:absolute;inset:0}
 .pp.p4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .psearch{background:var(--bg);border-radius:18px;box-shadow:0 18px 40px -20px rgba(176,18,95,.45);padding:8px;margin:20px 0 4px;max-width:640px;border:1px solid var(--line)}
@@ -224,13 +226,12 @@ footer .fine b{color:var(--ink)}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header><div class="hd">
-  <a class="brand" href="#home">Bangkok <span>Homes</span> &amp; Makeovers</a>
+  <a class="brand" href="#home">Bangkok <span>Homes</span></a>
   <div class="row tools" style="gap:8px"><div class="lang" role="group" aria-label="Language"><button type="button" data-lang-btn="en" lang="en">EN</button><button type="button" data-lang-btn="th" lang="th">ไทย</button><button type="button" data-lang-btn="zh" lang="zh">中文</button></div><select id="cur" aria-label="Currency" style="width:auto;min-height:40px;padding:6px 10px;font-size:14px"><option value="THB">฿ THB</option><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="CNY">¥ CNY</option></select><button id="mb" aria-expanded="false" aria-controls="nav">Menu</button></div>
   <nav id="nav">
     <a href="#listings" data-v="listings">Listings</a>
     <a href="#buildings" data-v="buildings">Buildings</a>
     <a href="#market" data-v="market">Market</a>
-    <a href="#makeovers" data-v="makeovers">Makeovers</a>
     <a href="#cleaning" data-v="cleaning">Cleaning</a>
     <a href="#about" data-v="about">About us</a>
     <a href="#contact" data-v="contact">Contact</a>
@@ -241,9 +242,9 @@ footer .fine b{color:var(--ink)}
 <script src="photos.js"></script>
 <script src="i18n.js"></script>
 <footer><div class="in">
-  <div class="fb"><a class="brand" href="#home">Bangkok <span>Homes</span> &amp; Makeovers</a><p>Rentals, sales and small makeovers across Bangkok.</p><a class="btn line" href="#contact">Chat with us on LINE</a></div>
+  <div class="fb"><a class="brand" href="#home">Bangkok <span>Homes</span></a><p>Condos, houses and townhouses for rent and sale across Bangkok.</p><a class="btn line" href="#contact">Chat with us on LINE</a></div>
   <div><h4>Explore</h4><a href="#listings">Listings</a><a href="#buildings">Buildings</a><a href="#market">Market</a><a href="#guides">Guides</a></div>
-  <div><h4>Services</h4><a href="#makeovers">Makeovers</a><a href="#cleaning">Cleaning</a><a href="#submit">List your property</a></div>
+  <div><h4>Services</h4><a href="#cleaning">Cleaning</a><a href="#submit">List your property</a></div>
   <div><h4>Company</h4><a href="#about">About us</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a><a href="#credits">Photo credits</a><a href="#team">Team login</a> <span class="badge" id="nb"></span></div>
 </div><div class="in fine"><span>LINE: <b>@yourline</b> · Phone: <b>08X-XXX-XXXX</b></span><span>Contact details are placeholders.</span></div></footer>
 <a class="linefab" href="#contact" aria-label="Chat on LINE"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3 0 .7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.3 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg><span>LINE</span></a>
@@ -505,6 +506,8 @@ const STYLES=[
   signature:[['Grey fabric 3-seat sofa',1,12500],['Birch TV unit',1,4200],['White pendant lamp',1,1300]]}
 ];
 const TIERS=[{id:'refresh',name:'Refresh',target:'about ฿5,000',desc:'Cushions, lighting, a lamp, decor and a plant. Ideal for one living room or bedroom.'},{id:'cosy',name:'Cosy',target:'about ฿10,000',desc:'Everything in Refresh, plus a rug, curtains or blinds and a bigger statement piece.'},{id:'premium',name:'Premium',target:'about ฿25,000',desc:'Everything in Cosy, plus an accent chair, a coffee table, a floor lamp and more art.'},{id:'signature',name:'Signature',target:'about ฿50,000',desc:'Everything in Premium, plus a new sofa or bed frame and a sideboard. A full room styled.'}];
+// Makeover packages are switched off on the public site (Angelo, 28 Nov 2026). Set MK=true to bring them back.
+const MK=false;
 const TN=t=>(TIERS.find(x=>x.id===t)||TIERS[0]).name;
 const BARE=[{wall:'#ece6dc',floor:'#c9b79c',trim:'#ffffff'},{wall:'#e3e7e4',floor:'#a98d72',trim:'#ffffff'},{wall:'#efe9e1',floor:'#d6c4a8',trim:'#e6e0d6'},{wall:'#e8e2d6',floor:'#9c7f62',trim:'#ffffff'}];
 const L=(id,title,area,type,deal,price,beds,baths,sqm,desc,o={})=>({id,title,area,type,deal,price,beds,baths,sqm,desc,pets:!!o.pets,duplex:!!o.duplex,plus:!!o.plus,quota:o.quota||'',building:o.b||'',photos:[],status:'published',source:'sample'});
@@ -604,7 +607,7 @@ const cpv=sqm=>{const z=S.clean.sizes;return (z.find(x=>(+sqm||0)<=x[0])||z[z.le
 const cleanCalc=(sqm,f)=>{const cost=f.visits*cpv(sqm),price=Math.round(cost*(1+S.clean.markup/100)/50)*50;return {cost,price,profit:price-cost,per:price/f.visits}};
 function nav(v){document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));document.getElementById('nb').textContent=unlocked&&pending()||''}
 const card=(l,o)=>{const nd=o&&o.near?distTo(l,o.near):null;const from=Math.min(...STYLES.map(s=>calc(planFor(l,s.id,'refresh')).price));
- return `<a class="card" href="#property-${esc(l.id)}"><span class="ph">${photo(l)}<span class="tag">For ${l.deal==='rent'?'rent':'sale'}</span><span class="fav ${S.favs.includes(l.id)?'on':''}" role="button" tabindex="0" data-fav="${esc(l.id)}" aria-pressed="${S.favs.includes(l.id)}" aria-label="Save ${esc(l.title)}">${S.favs.includes(l.id)?'♥':'♡'}</span></span><span class="cb"><span class="price">${priceLabel(l)}</span><b>${esc(l.title)}</b><span class="meta">${esc(l.area)} · ${esc(l.type)} · ${bedsLabel(l)} · ${+l.baths||0} bath${l.sqm?' · '+esc(l.sqm)+' m²':''}${feats(l)}</span>${nd!=null?`<span class="meta" style="color:var(--ink)"><b>${kmLabel(nd)}</b> to ${esc(PL[o.near].n)}${walk(nd)}</span>`:''}<span class="up">Makeover from ${thb(from)}</span></span></a>`};
+ return `<a class="card" href="#property-${esc(l.id)}"><span class="ph">${photo(l)}<span class="tag">For ${l.deal==='rent'?'rent':'sale'}</span><span class="fav ${S.favs.includes(l.id)?'on':''}" role="button" tabindex="0" data-fav="${esc(l.id)}" aria-pressed="${S.favs.includes(l.id)}" aria-label="Save ${esc(l.title)}">${S.favs.includes(l.id)?'♥':'♡'}</span></span><span class="cb"><span class="price">${priceLabel(l)}</span><b>${esc(l.title)}</b><span class="meta">${esc(l.area)} · ${esc(l.type)} · ${bedsLabel(l)} · ${+l.baths||0} bath${l.sqm?' · '+esc(l.sqm)+' m²':''}${feats(l)}</span>${nd!=null?`<span class="meta" style="color:var(--ink)"><b>${kmLabel(nd)}</b> to ${esc(PL[o.near].n)}${walk(nd)}</span>`:''}${MK?`<span class="up">Makeover from ${thb(from)}</span>`:''}</span></a>`};
 
 // ---------- Places for "near" search. Coordinates are approximate. ----------
 // Rail lines. Stations with coordinates are anchors; the others are placed between them, so all positions are approximate.
@@ -664,12 +667,12 @@ const fbtn=(f,cls,inner)=>`<button class="${cls}" data-f="${esc(JSON.stringify(f
 const CATI={'Condos for rent':'🏢','Condos for sale':'🔑','Houses and townhouses':'🏡','Studios':'🛏️','1 bed plus':'➕','Duplex':'🪜','Pet friendly':'🐾','Foreign quota condos':'🌏','Investment, 5%+ yield':'📈','Family homes, 3+ beds':'👨‍👩‍👧','Rent under ฿15k':'💸','Rent ฿15k to ฿30k':'💰','Rent over ฿30k':'✨','Buy under ฿3M':'🏷️','Buy ฿3M to ฿7M':'🏷️','Buy over ฿7M':'💎'};
 function vHome(){
  const st=STYLES[3];
- app.innerHTML=`<section class="hero"><div class="in"><div><h1>Find your next home in Bangkok, then make it feel like yours</h1>
- <p>Condos, houses and townhouses for rent and sale across the city, each with small makeover packages from about ฿5,000.</p>
+ app.innerHTML=`<section class="hero"><div class="in"><div><h1>Find your next home in Bangkok</h1>
+ <p>Condos, houses and townhouses for rent and sale across the city, near every BTS and MRT line. Every listing is checked with its owner.</p>
  <form class="psearch" id="hs"><div class="ptabs" role="group" aria-label="Rent or buy"><button type="button" data-deal="rent" aria-pressed="true">Rent</button><button type="button" data-deal="sale" aria-pressed="false">Buy</button></div>
  <div class="pf"><input id="hq" placeholder="Try Ari, condo, 2 bed…" aria-label="Search listings"><select id="ht" aria-label="Type"><option value="">Any type</option>${TYPES.map(t=>`<option>${t}</option>`).join('')}</select><select id="ha" aria-label="Area"><option value="">Any area</option>${ZONES.map(z=>`<optgroup label="${z.name}"><option value="z:${z.name}">All of ${z.name}</option>${z.areas.map(a=>`<option>${a}</option>`).join('')}</optgroup>`).join('')}</select><button>Search</button></div></form>
- <ul class="trust"><li>Every listing approved by its owner</li><li>5 years in Bangkok real estate</li><li>Makeovers from ฿5,000</li><li>Cleaning booked for you</li></ul></div>
- <div>${slider(room(BARE[0],0,'plain','The room before'),room(st.pal,0,'cosy',st.name+' Cosy after'),'Before',st.name+' Cosy · '+thb(calc(tmpl(st,'cosy')).price),'demo')}<div class="tip">Drag the handle to see the difference a ฿10,000 makeover makes.</div></div></div>${SKY}</section>
+ <ul class="trust"><li>Every listing approved by its owner</li><li>5 years in Bangkok real estate</li><li>Near every BTS and MRT line</li><li>Cleaning booked for you</li></ul></div>
+ <div class="heroimg">${ph(PHOTOS.ZONE['City centre'],'Bangkok skyline',1200)}<div class="hcard"><b>${pub().length} homes</b><span>for rent and sale right now</span></div>${credit(PHOTOS.ZONE['City centre'])}</div></div>${SKY}</section>
  <h2>Popular neighbourhoods</h2><p class="lead">Every area in Bangkok, from Sukhumvit to the riverside.</p>
  <div class="rail">${AREAS.map(a=>`<button class="ptile" data-f="${esc(JSON.stringify({area:a}))}">${ph(PHOTOS.AREA[a],a,600)}<span class="pt"><b>${esc(a)}</b><small>${esc(zoneOf(a))} · ${count({area:a})} listings</small></span></button>`).join('')}</div>
  <h2>Live near BTS and MRT</h2><p class="lead">Condos within 1 km of the station.</p>
@@ -678,7 +681,7 @@ function vHome(){
  <div class="amap"><div class="mapw">${MAP()}</div><div class="zones">${ZONES.map(z=>`<div class="zone"><div class="zc">${ph(PHOTOS.ZONE[z.name],z.name,600)}</div><h3>${fbtn({area:'z:'+z.name},'',`${z.name} <span class="note">(${count({area:'z:'+z.name})})</span>`)}</h3><div class="areas">${z.areas.map(a=>{const n=count({area:a});return fbtn({area:a},'ar'+(n?'':' z'),`${a}<i>${n}</i>`)}).join('')}</div></div>`).join('')}</div></div>
  <h2>Browse by category</h2>
  <div class="cats">${[['Condos for rent',{type:'Condo',deal:'rent'}],['Condos for sale',{type:'Condo',deal:'sale'}],['Houses and townhouses',{type:'House+'}],['Studios',{beds:'studio'}],['1 bed plus',{beds:'1plus'}],['Duplex',{duplex:'1'}],['Pet friendly',{pets:'1'}],['Foreign quota condos',{fq:'1'}],['Investment, 5%+ yield',{yld:'5'}],['Family homes, 3+ beds',{beds:'3'}],...BANDS.map(b=>[b.name,{band:b.id}])].map(([n,f])=>fbtn(f,'cat',`<i aria-hidden="true">${CATI[n]||'🏠'}</i><b>${n}</b><span>${count(f)} listings</span>`)).join('')}</div>
- <h2>How it works</h2><div class="steps"><div><h3>Tell us what you need</h3><p>Budget, area, move-in date. On LINE or the website.</p></div><div><h3>View with us</h3><p>In person or by video call. We know the buildings.</p></div><div><h3>Move in, made easy</h3><p>Contract, makeover and cleaning, all arranged.</p></div></div>
+ <h2>How it works</h2><div class="steps"><div><h3>Tell us what you need</h3><p>Budget, area, move-in date. On LINE or the website.</p></div><div><h3>View with us</h3><p>In person or by video call. We know the buildings.</p></div><div><h3>Move in, made easy</h3><p>Contract, keys and cleaning, all arranged.</p></div></div>
  <section class="meet"><div class="av">Photo of the founder goes here</div><div><h2>Hi! Tell us what you're looking for.</h2><p>We've helped tenants, buyers and owners across Bangkok for 5 years. Send us your budget and area on LINE, and we'll send you options the same day.</p><div class="row"><a class="btn line" href="#contact">Chat with us on LINE</a><a class="btn ghost" href="#about">Meet the team</a></div></div></section>
  <h2>Studying or working in Bangkok?</h2><p class="lead">Find condos close to your university, school, station or favourite place.</p>
  <div class="cats">${[['chula','Near Chulalongkorn'],['mahidol','Near Mahidol'],['tu','Near Thammasat'],['ku','Near Kasetsart'],['swu','Near Srinakharinwirot'],['nist','Near NIST'],['bts-asok','Near BTS Asok'],['mrt-phra-ram-9','Near MRT Rama 9'],['iconsiam','Near ICONSIAM'],['jj','Near Chatuchak Market']].map(([id,n])=>fbtn({near:id,km:'5'},'cat',`<b>${n}</b><span>${count({near:id,km:'5'})} within 5 km</span>`)).join('')}</div>
@@ -686,10 +689,8 @@ function vHome(){
  <h2>New listings</h2><div class="grid">${pub().slice(-6).reverse().map(card).join('')}</div>
  <div class="row" style="margin-top:16px"><a class="btn ghost" href="#listings">See all ${pub().length} listings</a></div>
  <h2>Condo buildings</h2><p class="lead">Facilities, parking, foreign quota and 5 years of prices for every building we list.</p><div class="grid">${S.buildings.slice(0,3).map(bCard).join('')}</div><div class="row" style="margin-top:16px"><a class="btn ghost" href="#buildings">All ${S.buildings.length} buildings</a></div>
- <h2>Small budget, big difference</h2><p class="lead">New cushions, warmer light, a rug and a few plants change how a room feels. Pick a look and we bring the products.</p>
- <div class="cols">${STYLES.slice(0,3).map(pkCard).join('')}</div><div class="row" style="margin-top:16px"><a class="btn ghost" href="#makeovers">All makeover packages</a></div>
  <div class="box row" style="justify-content:space-between;margin-top:20px"><div><b>Regular cleaning from ${thb(cleanCalc(30,S.clean.freq[2]).price)} a month</b><br><span class="note">Weekly, every 2 weeks or monthly. We book the cleaner for you.</span></div><a class="btn ghost" href="#cleaning">Cleaning plans</a></div>
- <h2>Own a property?</h2><div class="box row" style="justify-content:space-between"><div><b>List it with us.</b><br><span class="note">We check every listing, handle viewings and show it with makeover ideas.</span></div><a class="btn" href="#submit">List your property</a></div>
+ <h2>Own a property?</h2><div class="box row" style="justify-content:space-between"><div><b>List it with us.</b><br><span class="note">We check every listing, take good photos and handle viewings.</span></div><a class="btn" href="#submit">List your property</a></div>
  <p class="note" style="margin-top:20px">Listings, counts and photos are sample data for the mockup (photos: Unsplash).</p>`;
  const dm=app.querySelector('.ba2.demo');if(dm&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const inp=dm.querySelector('input'),set=v=>{dm.style.setProperty('--x',v+'%');inp.value=v};setTimeout(()=>set(82),500);setTimeout(()=>set(28),2200);setTimeout(()=>{set(50);setTimeout(()=>dm.classList.remove('demo'),1700)},3900);inp.addEventListener('pointerdown',()=>dm.classList.remove('demo'),{once:true})}
  bindMap();document.getElementById('nf').onsubmit=e=>{e.preventDefault();go({near:document.getElementById('nfp').value,km:document.getElementById('nfk').value})};
@@ -708,7 +709,7 @@ const pkCard=st=>`<div class="pk"><span class="ph">${room(st.pal,2,false,st.name
 
 // ---------- Listings ----------
 function vListings(){
- app.innerHTML=`<div class="cover" id="cover" hidden></div><h1>Listings</h1><p class="lead">Every property comes with small makeover packages, so you can see how it could look and what it costs.</p>
+ app.innerHTML=`<div class="cover" id="cover" hidden></div><h1>Listings</h1><p class="lead">Condos, houses and townhouses across Bangkok, each checked with its owner.</p>
  <div class="filters"><input id="fq" placeholder="Search keyword" value="${esc(F.q)}" aria-label="Search">
  <select id="fd" aria-label="Rent or sale"><option value="">Rent or sale</option><option value="rent">For rent</option><option value="sale">For sale</option></select>
  <select id="fa" aria-label="Area"><option value="">All areas</option>${ZONES.map(z=>`<optgroup label="${z.name}"><option value="z:${z.name}">All of ${z.name}</option>${z.areas.map(a=>`<option>${a}</option>`).join('')}</optgroup>`).join('')}</select>
@@ -740,12 +741,12 @@ function vProperty(id){
  <div class="galnav"><button class="ghost" data-g="-1" aria-label="Previous photo">‹ Prev</button><button class="ghost" data-g="1" aria-label="Next photo">Next ›</button>${l.photos&&l.photos.length?'':`<span class="note">${l.source==='sample'?'Stock photos for the mockup, not this unit.':'Drawings stand in until the real photos are added.'}</span>`}</div>
  <div class="det" style="margin-top:20px"><div><h1>${esc(l.title)}</h1><div class="price">${priceLabel(l)}</div><div class="facts"><span>${esc(l.area)}</span><span>${esc(l.type)}</span><span>${bedsLabel(l)}</span><span>${+l.baths||0} bath</span>${l.sqm?`<span>${esc(l.sqm)} m²</span>`:''}${l.sqm?`<span>${thb(psm(l))} per m²${l.deal==='rent'?' /month':''}</span>`:''}${l.quota?`<span><b>${esc(l.quota)}</b></span>`:''}${l.duplex?'<span>Duplex</span>':''}${l.bus?`<span>🚌 Bus ${esc(l.bus)}</span>`:''}${l.pets?'<span>🐾 Pet friendly</span>':''}</div><p>${esc(l.desc)}</p>${(()=>{const it=['rail','uni','attr'].map(g=>[g,nearest(l,g)]).filter(x=>x[1]);return it.length?`<h3 style="margin-top:18px">Nearby</h3><div class="cols" style="gap:10px">${it.map(([g,x])=>`<div class="box" style="padding:12px 14px"><span class="note">Nearest ${g==='uni'?'university':g==='attr'?'attraction':'train station'}</span><br><b>${esc(x.p.n)}</b><br><span class="meta">${kmLabel(x.d)}${walk(x.d)}</span></div>`).join('')}</div><p class="note">Straight-line distances, approximate.</p>`:''})()}${gmap(llOf(l),l.title)}</div>
  <div class="box"><b>Interested in this property?</b><p class="note" style="margin:4px 0 10px">Message us on LINE and quote reference <b>${esc(l.id.toUpperCase())}</b>. Owner details are kept private.</p><a class="btn" href="#contact">Contact us</a>${bOf(l)?`<hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><b>${esc(bOf(l).name)}</b><p class="note" style="margin:4px 0 10px">${bOf(l).floors} floors · ${bOf(l).units} units · parking ${bOf(l).parking}% · foreign quota ${bOf(l).foreign>=49?'full':(49-bOf(l).foreign)+'% free'}</p><a class="btn ghost" href="#building-${esc(l.building)}">See the building</a>`:''}</div></div>
- ${areaInsight(l)}${extras(l)}<h2 style="margin-top:44px">Improvement plans</h2><p class="lead">Small touches that change the feel of the place. Each look comes in four sizes: Refresh (about ฿5,000), Cosy (about ฿10,000), Premium (about ฿25,000) and Signature (about ฿50,000).</p>
+ ${areaInsight(l)}${extras(l)}<h2 style="margin-top:44px" ${MK?'':'hidden'}>Improvement plans</h2><p class="lead" ${MK?'':'hidden'}>Small touches that change the feel of the place. Each look comes in four sizes: Refresh (about ฿5,000), Cosy (about ฿10,000), Premium (about ฿25,000) and Signature (about ฿50,000).</p>
  <div class="box" id="tb"></div><div id="plans"></div><section class="pl" id="cl"></section>`;
  const gal=document.getElementById('gal');
  app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>gal.scrollBy({left:+b.dataset.g*gal.clientWidth*.9,behavior:'smooth'}));
  gal.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();gal.scrollBy({left:(e.key==='ArrowRight'?1:-1)*gal.clientWidth*.9,behavior:'smooth'})}};
- plans(l);bindExtras(l);
+ plans(l);if(!MK){document.getElementById('plans').hidden=true;document.getElementById('tb').hidden=true}bindExtras(l);
 }
 function plans(l){
  const T=unlocked&&S.team,sh=shown(l),tb=document.getElementById('tb');tb.hidden=!unlocked;
@@ -769,7 +770,7 @@ function cleaning(l,T,pick){
 }
 const BUN={};
 function bundle(l,T){
- let el=document.getElementById('bun');if(!el){el=document.createElement('section');el.id='bun';document.getElementById('cl').after(el)}
+ let el=document.getElementById('bun');if(!el){el=document.createElement('section');el.id='bun';document.getElementById('cl').after(el)}if(!MK){el.hidden=true;return}
  const B=BUN[l.id]||(BUN[l.id]={look:shown(l)[0]+':refresh',clean:'biweekly'});
  const [sid,tier]=B.look.split(':'),st=STYLES.find(s=>s.id===sid)||STYLES[0],mk=B.look==='none'?{price:0,cost:0}:calc(planFor(l,st.id,tier)),fr=S.clean.freq.find(f=>f.id===B.clean),cl=fr?cleanCalc(l.sqm,fr):{price:0,cost:0},rent=l.deal==='rent'?+l.price:0;
  const first=rent+mk.price+cl.price,monthly=rent+cl.price,profit=(mk.price-mk.cost)+(cl.price-cl.cost);
@@ -1015,7 +1016,7 @@ function vMakeovers(){
 function vAbout(){
  app.innerHTML=`<div class="det"><div><h1>Five years of finding homes in Bangkok</h1>
  <p class="lead">We are a small, personal team. Our founder has worked in Bangkok real estate for 5 years, helping tenants, buyers and owners across the city.</p>
- <h2>What we do</h2><div class="cols">${[['Rentals','Condos, houses and townhouses for Thai and expat tenants, from first viewing to contract.'],['Sales','Help for buyers and owners, including foreign-quota condos.'],['Owner listings','We list, photograph and promote your property, and handle viewings.'],['Makeovers','Small styling packages from about ฿5,000 that make a place feel like home.']].map(([t,d])=>`<div class="box"><h3>${t}</h3><p class="meta" style="margin:0">${d}</p></div>`).join('')}</div>
+ <h2>What we do</h2><div class="cols">${[['Rentals','Condos, houses and townhouses for Thai and expat tenants, from first viewing to contract.'],['Sales','Help for buyers and owners, including foreign-quota condos.'],['Owner listings','We list, photograph and promote your property, and handle viewings.'],...(MK?[['Makeovers','Small styling packages from about ฿5,000 that make a place feel like home.']]:[])].map(([t,d])=>`<div class="box"><h3>${t}</h3><p class="meta" style="margin:0">${d}</p></div>`).join('')}</div>
  <h2>How we work</h2><p>We only list a property after the owner has said yes, and we keep owners' contact details private. We speak Thai and English.</p>
  <div class="row"><a class="btn" href="#contact">Talk to us</a><a class="btn ghost" href="#listings">See listings</a></div></div>
  <div><div class="ph-hold">Founder photo goes here</div><p class="note">Add her name, photo, languages and the areas she knows best. The services and languages above are assumptions to check.</p></div></div>`;
@@ -1035,7 +1036,7 @@ const FAQ=[
 ];
 function vGuides(){
  app.innerHTML=`<h1>Guides and questions</h1><p class="lead">Quick answers for tenants, buyers and owners in Bangkok. Rules and fees change, so we confirm details for each property.</p>
- ${FAQ.map(([g,qs])=>`<h2>${g}</h2>${qs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}`).join('')}
+ ${FAQ.filter(([g])=>MK||g!=='Makeovers').map(([g,qs])=>`<h2>${g}</h2>${qs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}`).join('')}
  <div class="box" style="margin-top:28px">Have another question? <a href="#contact">Ask us on LINE</a>.</div>`;
 }
 
@@ -1044,7 +1045,7 @@ function vReviews(){
  const R=S.reviews.filter(r=>r.ok);
  app.innerHTML=`<h1>Reviews</h1><p class="lead">What our clients say. Every review is checked by our team before it appears.</p>
  ${R.length?`<div class="cols">${R.map(r=>`<div class="quote"><div class="stars" aria-label="${r.stars} out of 5">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div><p>${esc(r.text)}</p><span class="note">${esc(r.name)}${r.kind?' · '+esc(r.kind):''}</span></div>`).join('')}</div>`:'<div class="empty">No reviews yet. Ask happy clients to leave one below, then approve it in the inbox.</div>'}
- <h2>Leave a review</h2><form id="rf"><div class="two"><label class="f">Your name<input name="name" required></label><label class="f">You were a<select name="kind"><option>Tenant</option><option>Buyer</option><option>Owner</option><option>Makeover client</option></select></label><label class="f">Rating<select name="stars">${[5,4,3,2,1].map(n=>`<option value="${n}">${n} star${n>1?'s':''}</option>`).join('')}</select></label></div>
+ <h2>Leave a review</h2><form id="rf"><div class="two"><label class="f">Your name<input name="name" required></label><label class="f">You were a<select name="kind"><option>Tenant</option><option>Buyer</option><option>Owner</option>${MK?"${MK?'<option>Makeover client</option>':''}":""}</select></label><label class="f">Rating<select name="stars">${[5,4,3,2,1].map(n=>`<option value="${n}">${n} star${n>1?'s':''}</option>`).join('')}</select></label></div>
  <label class="f">Your review<textarea name="text" rows="4" required></textarea></label><label class="ck"><input type="checkbox" name="ok" required> I agree my first name and review may be shown on this website.</label><div class="row"><button>Send review</button><span class="note" id="rerr" role="alert"></span></div></form>`;
  const f=document.getElementById('rf');f.onsubmit=e=>{e.preventDefault();if(!f.name.value.trim()||!f.text.value.trim()||!f.ok.checked){document.getElementById('rerr').textContent='Please fill in your name and review and tick the box.';return}
   S.reviews.push({id:'r'+Date.now().toString(36),name:f.name.value.trim(),kind:f.kind.value,stars:+f.stars.value,text:f.text.value.trim(),ok:false,at:new Date().toISOString()});save();nav('reviews');f.outerHTML='<div class="box">Thank you! Your review will appear after a quick check.</div>'};
@@ -1054,7 +1055,7 @@ function vReviews(){
 function vContact(){
  app.innerHTML=`<div class="det"><div><h1>Contact us</h1><p class="lead">The fastest way to reach us is LINE. We reply in Thai or English.</p>
  <form id="cf"><div class="two"><label class="f">Your name<input name="name" required></label><label class="f">Phone, LINE ID or email<input name="contact" required></label></div>
- <label class="f">I am interested in<select name="topic"><option>Renting</option><option>Buying</option><option>Listing my property</option><option>A makeover package</option><option>Something else</option></select></label>
+ <label class="f">I am interested in<select name="topic"><option>Renting</option><option>Buying</option><option>Listing my property</option>${MK?'<option>A makeover package</option>':''}<option>Something else</option></select></label>
  <label class="f">Message<textarea name="msg" rows="5" placeholder="Area, budget, move-in date, or a listing reference"></textarea></label>
  <label class="ck"><input type="checkbox" name="ok" required> I agree to be contacted about my enquiry.</label><div class="row"><button>Send message</button><span class="note" id="cerr" role="alert"></span></div></form></div>
  <div class="box"><h3>LINE</h3><p class="price" style="margin:0">@yourline</p><p class="note">Add us on LINE: search the ID above or scan the QR code.</p><div class="ph-hold" style="aspect-ratio:1;max-width:200px">LINE QR code goes here</div>
@@ -1103,7 +1104,7 @@ function bindForm(p,mode,done,keep=[]){
  return ()=>pics;
 }
 function vSubmit(){
- app.innerHTML=`<h1>List your property with us</h1><p class="lead">Tell us about your condo, house or townhouse. We review every submission, then publish it with photos and makeover ideas that help it rent or sell faster.</p><div id="fw">${form({},'submit')}</div>`;
+ app.innerHTML=`<h1>List your property with us</h1><p class="lead">Tell us about your condo, house or townhouse. We review every submission, then publish it with good photos and all the details buyers and tenants look for.</p><div id="fw">${form({},'submit')}</div>`;
  bindForm({},'submit',()=>{document.getElementById('fw').innerHTML='<div class="box"><b>Thank you, we received your property.</b><p>Our team will check the details and contact you on phone or LINE before it goes live.</p><a class="btn" href="#listings">See listings</a></div>';window.scrollTo(0,0)});
 }
 
@@ -1244,7 +1245,7 @@ function vSettings(){
 
 function vCredits(){app.innerHTML=`<h1>Photo credits</h1><p class="lead">Area and station photos come from Wikimedia Commons and are used under their free licences (mostly Creative Commons BY-SA). Tap a photo's name to see its author and licence.</p>
  <div class="grid">${PHOTOS.all().map(([f,used])=>`<a class="card" href="${PHOTOS.page(f)}" target="_blank" rel="noopener"><span class="ph" style="aspect-ratio:16/10">${ph(f,used[0],500)}</span><div class="cb" style="padding:12px 14px"><b style="font-size:14px;word-break:break-word">${esc(f)}</b><br><span class="note">Used for: ${esc(used.join(', '))}</span></div></a>`).join('')}</div>`}
-const V={credits:vCredits,home:vHome,listings:vListings,buildings:vBuildings,market:vMarket,makeovers:vMakeovers,cleaning:vCleaning,about:vAbout,guides:vGuides,reviews:vReviews,contact:vContact,submit:vSubmit};
+const V={credits:vCredits,home:vHome,listings:vListings,buildings:vBuildings,market:vMarket,...(MK?{makeovers:vMakeovers}:{}),cleaning:vCleaning,about:vAbout,guides:vGuides,reviews:vReviews,contact:vContact,submit:vSubmit};
 const TV={team:vTeam,inbox:vInbox,agent:vAgent,bookings:vBookings,settings:vSettings};
 function route(){
  const h=location.hash.slice(1)||'home';app.onclick=null;app.removeAttribute('data-noi18n');
