@@ -201,6 +201,8 @@ footer .fine b{color:var(--ink)}
 @media(max-width:520px){.brand{font-size:17px}.lang button{padding:4px 8px}#cur{max-width:84px}}
 
 /* v7 portal layout and photos */
+.pk .ph img{position:absolute;inset:0}.insp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.insp .ph{border-radius:12px;background:linear-gradient(160deg,#fde3ee,#f7b5d1)}.insp .ph img{position:absolute;inset:0}
+.pp.p4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .psearch{background:var(--bg);border-radius:18px;box-shadow:0 18px 40px -20px rgba(176,18,95,.45);padding:8px;margin:20px 0 4px;max-width:640px;border:1px solid var(--line)}
 .ptabs{display:flex;gap:4px;padding:2px 2px 8px}.ptabs button{background:none;color:var(--mut);min-height:36px;padding:6px 18px}.ptabs button[aria-pressed=true]{background:var(--blush);color:var(--deep)}
 .pf{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) auto;gap:6px}.pf input,.pf select{border-radius:12px}.pf button{border-radius:12px;white-space:nowrap}
@@ -478,21 +480,32 @@ const BANDS=[{id:'r1',deal:'rent',name:'Rent under ฿15k',lo:0,hi:15000},{id:'r
 const STYLES=[
  {id:'urban',name:'Urban',blurb:'Black metal, warm Edison light and dark textures. Suits city condos and young professionals.',pal:{wall:'#8d8b87',floor:'#5b4636',sofa:'#6b3f2a',accent:'#e0a040',rug:'#3b3b3d',art:'#c8553d',trim:'#1d1d1f'},
   refresh:[['Edison filament bulbs',3,150],['Charcoal and tan cushion covers',4,250],['Black metal table lamp',1,900],['Framed city print',1,650],['Snake plant in concrete pot',1,600]],
-  cosy:[['Dark cotton area rug',1,1800],['Grey blackout curtains',2,750],['Black floating wall shelf',1,450]]},
+  cosy:[['Dark cotton area rug',1,1800],['Grey blackout curtains',2,750],['Black floating wall shelf',1,450]],
+  premium:[['Faux leather accent armchair',1,4500],['Black metal coffee table',1,2800],['Industrial floor lamp',1,1900],['Set of 3 framed prints',1,1200]],
+  signature:[['3-seat sofa in dark fabric',1,12000],['Metal and wood TV console',1,4200],['Black pendant lights',2,1100]]},
  {id:'minimal',name:'Modern minimal',blurb:'White, linen and soft warm light. Clean and calm, photographs well.',pal:{wall:'#f1efea',floor:'#cbb89c',sofa:'#9aa3a8',accent:'#2b2b2b',rug:'#e3ded5',art:'#d9d4cc',trim:'#ffffff'},
   refresh:[['White and linen cushion covers',4,220],['Warm white LED bulbs',4,120],['Ceramic vase with dried stems',1,550],['White table lamp',1,850],['White bedding set',1,900]],
-  cosy:[['Sheer white curtains',2,700],['Neutral area rug',1,1600],['Large frameless mirror',1,800]]},
+  cosy:[['Sheer white curtains',2,700],['Neutral area rug',1,1600],['Large frameless mirror',1,800]],
+  premium:[['Light oak coffee table',1,2900],['Boucle accent chair',1,4200],['Arc floor lamp',1,2200],['Large canvas art',1,1300]],
+  signature:[['Linen 3-seat sofa',1,13000],['White oak sideboard',1,4800]]},
  {id:'japandi',name:'Japandi',blurb:'Linen, light wood and paper lanterns. Popular with Japanese and expat tenants.',pal:{wall:'#e6dccd',floor:'#b48a5f',sofa:'#cfc3ad',accent:'#3f3a33',rug:'#d8c7a7',art:'#7d8a6a',trim:'#8a6a48'},
   refresh:[['Linen cushion covers',4,260],['Paper lantern lamp shade',1,450],['Warm white LED bulbs',3,120],['Ceramic vase set',1,600],['Linen throw',1,700],['Bamboo tray',1,350]],
-  cosy:[['Jute rug',1,1700],['Linen curtains',2,750],['Small bonsai or ficus',1,650]]},
+  cosy:[['Jute rug',1,1700],['Linen curtains',2,750],['Small bonsai or ficus',1,650]],
+  premium:[['Low wooden coffee table',1,3200],['Rattan lounge chair',1,3800],['Rice paper floor lamp',1,1600],['Wooden wall shelf set',1,1100],['Olive tree in pot',1,1500]],
+  signature:[['Low wooden platform bed frame',1,9500],['Floor cushions',2,900],['Oak sideboard',1,5200],['Linen duvet set',1,1800]]},
  {id:'tropical',name:'Tropical Thai',blurb:'Rattan, banana leaves and lots of green. Great for houses and townhouses.',pal:{wall:'#f3e7cf',floor:'#8a5a33',sofa:'#3f6b4f',accent:'#c9822b',rug:'#d9b77a',art:'#2f6f5e',trim:'#6b4426',plant:1},
   refresh:[['Banana-leaf cushion covers',4,220],['Rattan lamp shade',1,650],['Pothos and monstera plants',2,350],['Woven storage baskets',2,300],['Warm white LED bulbs',3,120],['Teak serving tray',1,450]],
-  cosy:[['Bamboo roll blinds',2,800],['Seagrass rug',1,1500],['Large areca palm',1,750]]},
+  cosy:[['Bamboo roll blinds',2,800],['Seagrass rug',1,1500],['Large areca palm',1,750]],
+  premium:[['Rattan armchair',1,3500],['Teak coffee table',1,3800],['Woven pendant light',1,1400],['Large monstera plant',1,1200],['Thai silk cushion covers',4,300]],
+  signature:[['Rattan sofa with cushions',1,12500],['Teak sideboard',1,4800],['Thai silk table runner',1,900]]},
  {id:'scandi',name:'Scandinavian',blurb:'Soft greys, pastel touches and light wood. A safe, family-friendly choice.',pal:{wall:'#f7f7f5',floor:'#e2cfae',sofa:'#b9bfc4',accent:'#e8a7a0',rug:'#c9d8d6',art:'#f0c76b',trim:'#ffffff',plant:1},
   refresh:[['Pastel cushion covers',4,220],['Knit throw',1,650],['White globe table lamp',1,800],['Framed prints',2,250],['Small plant in white pot',1,450],['Warm white LED bulbs',3,120]],
-  cosy:[['Light grey rug',1,1600],['Grey and white curtains',2,700],['Birch wall shelf',1,750]]}
+  cosy:[['Light grey rug',1,1600],['Grey and white curtains',2,700],['Birch wall shelf',1,750]],
+  premium:[['Light wood coffee table',1,2600],['Fabric armchair',1,4200],['Tripod floor lamp',1,1800],['Gallery frame set',1,1200],['Wool blanket',1,900]],
+  signature:[['Grey fabric 3-seat sofa',1,12500],['Birch TV unit',1,4200],['White pendant lamp',1,1300]]}
 ];
-const TIERS=[{id:'refresh',name:'Refresh',target:'about ฿5,000'},{id:'cosy',name:'Cosy',target:'about ฿10,000'}];
+const TIERS=[{id:'refresh',name:'Refresh',target:'about ฿5,000',desc:'Cushions, lighting, a lamp, decor and a plant. Ideal for one living room or bedroom.'},{id:'cosy',name:'Cosy',target:'about ฿10,000',desc:'Everything in Refresh, plus a rug, curtains or blinds and a bigger statement piece.'},{id:'premium',name:'Premium',target:'about ฿25,000',desc:'Everything in Cosy, plus an accent chair, a coffee table, a floor lamp and more art.'},{id:'signature',name:'Signature',target:'about ฿50,000',desc:'Everything in Premium, plus a new sofa or bed frame and a sideboard. A full room styled.'}];
+const TN=t=>(TIERS.find(x=>x.id===t)||TIERS[0]).name;
 const BARE=[{wall:'#ece6dc',floor:'#c9b79c',trim:'#ffffff'},{wall:'#e3e7e4',floor:'#a98d72',trim:'#ffffff'},{wall:'#efe9e1',floor:'#d6c4a8',trim:'#e6e0d6'},{wall:'#e8e2d6',floor:'#9c7f62',trim:'#ffffff'}];
 const L=(id,title,area,type,deal,price,beds,baths,sqm,desc,o={})=>({id,title,area,type,deal,price,beds,baths,sqm,desc,pets:!!o.pets,duplex:!!o.duplex,plus:!!o.plus,quota:o.quota||'',building:o.b||'',photos:[],status:'published',source:'sample'});
 const SAMPLE=[
@@ -544,7 +557,7 @@ let gid=0;
 const BASE={wall:'#e9e3d8',floor:'#bfa685',trim:'#ffffff',sofa:'#a8a49c'};
 function room(p,seed=0,mode='cosy',label='Room illustration'){
  if(mode===true)mode='bare';if(mode===false)mode='cosy';
- const b=mode==='bare'?p:BASE,g='g'+(++gid),wx=30+(seed%3)*40,sx=150+(seed%2)*20,dec=mode==='refresh'||mode==='cosy',cosy=mode==='cosy';
+ const b=mode==='bare'?p:BASE,g='g'+(++gid),wx=30+(seed%3)*40,sx=150+(seed%2)*20,dec=mode!=='bare'&&mode!=='plain',cosy=dec&&mode!=='refresh';
  let s=`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(label)}"><defs><linearGradient id="${g}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="${g}w"><stop offset="0" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>
  <rect width="400" height="190" fill="${b.wall}"/><rect width="400" height="190" fill="url(#${g})"/>
  <rect x="${wx}" y="28" width="110" height="104" fill="#cfe6ee" stroke="${b.trim}" stroke-width="6"/><line x1="${wx+55}" y1="28" x2="${wx+55}" y2="132" stroke="${b.trim}" stroke-width="4"/>
@@ -580,7 +593,7 @@ const hsh=t=>[...t].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);
 const stock=(l,i)=>{if(l.source!=='sample')return '';const house=['House','Townhouse'].includes(l.type),k=hsh(l.id);if(house&&i===0)return UNS(STOCK.house[k%3]);return UNS(STOCK.room[(k+i*3)%STOCK.room.length])};
 const over=(src,alt)=>src?`<img class="stk" src="${src}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'';
 const photo=(l,i=0)=>l.photos&&l.photos[i]?`<img src="${esc(l.photos[i])}" alt="${esc(l.title)} photo ${i+1}">`:room(BARE[(l.id.charCodeAt(l.id.length-1)+i)%4],i,true,'Placeholder for '+l.title)+over(stock(l,i),l.title+' (stock photo)');
-const tmpl=(st,tier)=>(tier==='cosy'?[...st.refresh,...st.cosy]:st.refresh).map(([name,qty,cost])=>({name,qty,cost,mk:null}));
+const tmpl=(st,tier)=>(()=>{const n=Math.max(0,TIERS.findIndex(t=>t.id===tier));return ['refresh','cosy','premium','signature'].slice(0,n+1).flatMap(k=>st[k]||[])})().map(([name,qty,cost])=>({name,qty,cost,mk:null}));
 const planFor=(l,sid,tier)=>S.plans[l.id+':'+sid+':'+tier]||tmpl(STYLES.find(s=>s.id===sid),tier);
 function calc(items){let c=0,p=0;const rows=items.map(it=>{const cost=(+it.qty||0)*(+it.cost||0),m=it.mk===null||it.mk===''?S.markup:+it.mk,price=cost*(1+m/100);c+=cost;p+=price;return {...it,tc:cost,m,price}});return {rows,cost:c,price:p,profit:p-c,margin:p?((p-c)/p*100):0}}
 const pub=()=>S.listings.filter(l=>l.status==='published');
@@ -691,7 +704,7 @@ function MAP(){const mx=Math.max(1,...ZONES.map(z=>count({area:'z:'+z.name})));
   return `<g class="zn" role="button" tabindex="0" data-z="${n}" aria-label="${n}, ${c} listings"><path d="${d}" fill="${gb?'#fbd5e5':`color-mix(in srgb,#b0125f ${55+45*c/mx}%,#f49ac1)`}"/><text x="${x}" y="${y}" text-anchor="middle" font-size="15">${n}</text><text x="${x}" y="${y+18}" text-anchor="middle" font-size="13" font-weight="400" opacity=".9">${c} listing${c===1?'':'s'}</text></g>`});
  return `<svg viewBox="0 0 600 440" role="group" aria-label="Map of Bangkok zones">${zs[0]}<path d="M252,14 C232,90 300,130 262,190 S202,262 250,302 S332,362 302,426" fill="none" stroke="#7fc4d2" stroke-width="14" stroke-linecap="round"/><text x="214" y="404" font-size="12" fill="#2d6f9d" font-style="italic">Chao Phraya</text>${zs.slice(1).join('')}</svg><p class="note" style="margin:6px 8px 2px">Simplified map, not to scale.</p>`}
 function bindMap(){app.querySelectorAll('.zn').forEach(g=>{const f=()=>go({area:'z:'+g.dataset.z});g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}})}
-const pkCard=st=>`<div class="pk"><span class="ph">${room(st.pal,2,false,st.name+' look')}</span><div class="cb"><h3>${st.name}</h3><span class="meta">${st.blurb}</span><div class="pp"><div><span class="note">Refresh</span><b>${thb(calc(tmpl(st,'refresh')).price)}</b></div><div><span class="note">Cosy</span><b>${thb(calc(tmpl(st,'cosy')).price)}</b></div></div></div></div>`;
+const pkCard=st=>`<div class="pk"><span class="ph">${room(st.pal,2,false,st.name+' look')}${ph((PHOTOS.STYLE[st.id]||[])[0],st.name+' style room',700)}</span><div class="cb"><h3>${st.name}</h3><span class="meta">${st.blurb}</span><div class="pp"><div><span class="note">From</span><b>${thb(calc(tmpl(st,'refresh')).price)}</b></div><div><span class="note">Up to</span><b>${thb(calc(tmpl(st,'signature')).price)}</b></div></div></div></div>`;
 
 // ---------- Listings ----------
 function vListings(){
@@ -727,7 +740,7 @@ function vProperty(id){
  <div class="galnav"><button class="ghost" data-g="-1" aria-label="Previous photo">‹ Prev</button><button class="ghost" data-g="1" aria-label="Next photo">Next ›</button>${l.photos&&l.photos.length?'':`<span class="note">${l.source==='sample'?'Stock photos for the mockup, not this unit.':'Drawings stand in until the real photos are added.'}</span>`}</div>
  <div class="det" style="margin-top:20px"><div><h1>${esc(l.title)}</h1><div class="price">${priceLabel(l)}</div><div class="facts"><span>${esc(l.area)}</span><span>${esc(l.type)}</span><span>${bedsLabel(l)}</span><span>${+l.baths||0} bath</span>${l.sqm?`<span>${esc(l.sqm)} m²</span>`:''}${l.sqm?`<span>${thb(psm(l))} per m²${l.deal==='rent'?' /month':''}</span>`:''}${l.quota?`<span><b>${esc(l.quota)}</b></span>`:''}${l.duplex?'<span>Duplex</span>':''}${l.bus?`<span>🚌 Bus ${esc(l.bus)}</span>`:''}${l.pets?'<span>🐾 Pet friendly</span>':''}</div><p>${esc(l.desc)}</p>${(()=>{const it=['rail','uni','attr'].map(g=>[g,nearest(l,g)]).filter(x=>x[1]);return it.length?`<h3 style="margin-top:18px">Nearby</h3><div class="cols" style="gap:10px">${it.map(([g,x])=>`<div class="box" style="padding:12px 14px"><span class="note">Nearest ${g==='uni'?'university':g==='attr'?'attraction':'train station'}</span><br><b>${esc(x.p.n)}</b><br><span class="meta">${kmLabel(x.d)}${walk(x.d)}</span></div>`).join('')}</div><p class="note">Straight-line distances, approximate.</p>`:''})()}${gmap(llOf(l),l.title)}</div>
  <div class="box"><b>Interested in this property?</b><p class="note" style="margin:4px 0 10px">Message us on LINE and quote reference <b>${esc(l.id.toUpperCase())}</b>. Owner details are kept private.</p><a class="btn" href="#contact">Contact us</a>${bOf(l)?`<hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><b>${esc(bOf(l).name)}</b><p class="note" style="margin:4px 0 10px">${bOf(l).floors} floors · ${bOf(l).units} units · parking ${bOf(l).parking}% · foreign quota ${bOf(l).foreign>=49?'full':(49-bOf(l).foreign)+'% free'}</p><a class="btn ghost" href="#building-${esc(l.building)}">See the building</a>`:''}</div></div>
- ${areaInsight(l)}${extras(l)}<h2 style="margin-top:44px">Improvement plans</h2><p class="lead">Small touches that change the feel of the place. Each look comes as a Refresh (about ฿5,000) or a Cosy package (about ฿10,000).</p>
+ ${areaInsight(l)}${extras(l)}<h2 style="margin-top:44px">Improvement plans</h2><p class="lead">Small touches that change the feel of the place. Each look comes in four sizes: Refresh (about ฿5,000), Cosy (about ฿10,000), Premium (about ฿25,000) and Signature (about ฿50,000).</p>
  <div class="box" id="tb"></div><div id="plans"></div><section class="pl" id="cl"></section>`;
  const gal=document.getElementById('gal');
  app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>gal.scrollBy({left:+b.dataset.g*gal.clientWidth*.9,behavior:'smooth'}));
@@ -770,7 +783,7 @@ function bundle(l,T){
  bl.onchange=()=>{B.look=bl.value;bundle(l,T)};bc.onchange=()=>{B.clean=bc.value;bundle(l,T)};
  document.getElementById('bq').onclick=async()=>{const txt=`Bundle for ${l.title} (ref ${l.id.toUpperCase()})
 `+(rent?`Rent: ${thb(rent)}/month
-`:'')+(B.look!=='none'?`Makeover: ${st.name} ${tier==='cosy'?'Cosy':'Refresh'}, ${thb(mk.price)} one time
+`:'')+(B.look!=='none'?`Makeover: ${st.name} ${TN(tier)}, ${thb(mk.price)} one time
 `:'')+(fr?`Cleaning: ${fr.name}, ${thb(cl.price)}/month
 `:'')+`
 ${rent?'First month total':'Total to start'}: ${thb(first)}`+(rent?`
@@ -792,10 +805,10 @@ function bookForm(l,fid){
 }
 function plan(l,st){
  const tier=tierOf[st.id]||'refresh',k=l.id+':'+st.id+':'+tier,r=calc(planFor(l,st.id,tier)),T=unlocked&&S.team,el=document.getElementById('pl-'+st.id);
- el.innerHTML=`<div class="mk"><div>${slider(room(st.pal,1,'plain','Before'),room(st.pal,1,tier,st.name+' '+tier+' after'),'Before',st.name+' '+(tier==='cosy'?'Cosy':'Refresh'))}<p class="note">Drag to compare. Illustration of the style, not a photo of this unit.</p></div>
+ el.innerHTML=`<div class="mk"><div>${slider(room(st.pal,1,'plain','Before'),room(st.pal,1,tier,st.name+' '+tier+' after'),'Before',st.name+' '+(TN(tier)))}<p class="note">Drag to compare. Illustration of the style, not a photo of this unit.</p><div class="insp">${(PHOTOS.STYLE[st.id]||[]).map(f=>`<a class="ph" href="${PHOTOS.page(f)}" target="_blank" rel="noopener">${ph(f,st.name+' style example',500)}</a>`).join('')}</div><p class="note">Real rooms in this style, for inspiration. Photos: Wikimedia Commons.</p></div>
  <div><h2 style="margin-top:0">${st.name}</h2><p>${st.blurb}</p>
  <div class="seg" role="group" aria-label="Package size">${TIERS.map(t=>`<button data-t="${t.id}" class="${t.id===tier?'on':''}" aria-pressed="${t.id===tier}">${t.name} · ${thb(calc(planFor(l,st.id,t.id)).price)}</button>`).join('')}</div>
- <div class="tot"><div class="big"><span class="note">${tier==='cosy'?'Cosy':'Refresh'} package</span><b>${thb(r.price)}</b></div>${T?`<div><span class="note">Our cost</span><b>${thb(r.cost)}</b></div><div class="pr"><span class="note">Profit</span><b>${thb(r.profit)}</b></div><div><span class="note">Margin</span><b>${r.margin.toFixed(0)}%</b></div>`:''}</div>
+ <div class="tot"><div class="big"><span class="note">${TN(tier)} package</span><b>${thb(r.price)}</b></div>${T?`<div><span class="note">Our cost</span><b>${thb(r.cost)}</b></div><div class="pr"><span class="note">Profit</span><b>${thb(r.profit)}</b></div><div><span class="note">Margin</span><b>${r.margin.toFixed(0)}%</b></div>`:''}</div>
  <div class="row"><button data-copy>Copy quote for client</button>${T&&S.plans[k]?'<button class="ghost" data-reset>Reset to template</button>':''}</div></div></div>
  <table class="stack"><thead><tr><th>Product</th><th class="n">Qty</th>${T?'<th class="n">Unit cost</th><th class="n">Markup %</th><th class="n">Cost</th>':''}<th class="n">Price</th>${T?'<th class="n">Profit</th><th></th>':''}</tr></thead>
  <tbody>${r.rows.map((it,i)=>T?`<tr><td><input data-i="${i}" data-f="name" value="${esc(it.name)}" aria-label="Product name"></td><td class="n"><input type="number" min="0" data-i="${i}" data-f="qty" value="${esc(it.qty)}" aria-label="Quantity"></td><td class="n"><input type="number" min="0" step="50" data-i="${i}" data-f="cost" value="${esc(it.cost)}" aria-label="Unit cost"></td><td class="n"><input type="number" min="0" step="5" data-i="${i}" data-f="mk" value="${it.mk===null?'':esc(it.mk)}" placeholder="${S.markup}" aria-label="Markup percent"></td><td class="n">${thb(it.tc)}</td><td class="n"><b>${thb(it.price)}</b></td><td class="n">${thb(it.price-it.tc)}</td><td><button class="x" data-del="${i}" aria-label="Remove product">✕</button></td></tr>`
@@ -809,7 +822,7 @@ function plan(l,st){
  const a=el.querySelector('[data-add]');if(a)a.onclick=()=>edit(c=>c.push({name:'New product',qty:1,cost:300,mk:null}));
  const rs=el.querySelector('[data-reset]');if(rs)rs.onclick=()=>{delete S.plans[k];save();plan(l,st)};
  el.querySelector('[data-copy]').onclick=async()=>{
-  const txt=`${st.name} ${tier==='cosy'?'Cosy':'Refresh'} package for ${l.title} (ref ${l.id.toUpperCase()})\n\n`+r.rows.map(x=>`• ${x.name} x${x.qty}: ${thb(x.price)}`).join('\n')+`\n\nPackage total: ${thb(r.price)}\nPrices in Thai baht, valid 30 days.`;
+  const txt=`${st.name} ${TN(tier)} package for ${l.title} (ref ${l.id.toUpperCase()})\n\n`+r.rows.map(x=>`• ${x.name} x${x.qty}: ${thb(x.price)}`).join('\n')+`\n\nPackage total: ${thb(r.price)}\nPrices in Thai baht, valid 30 days.`;
   const q=el.querySelector('pre');try{await navigator.clipboard.writeText(txt);toast('Client quote copied. Cost and markup are not included.')}catch(e){q.textContent=txt;q.hidden=false;toast('Copy was blocked, so the quote is shown below to select.')}};
 }
 
@@ -990,10 +1003,10 @@ function bindMarketMore(){
 // ---------- Makeovers ----------
 function vMakeovers(){
  app.innerHTML=`<h1>Makeover packages</h1><p class="lead">No renovation, no builders. We pick and bring the small things that change how a room feels: cushions, throws, lamps and warm bulbs, rugs, curtains, plants and wall art.</p>
- <div class="cols" style="margin-bottom:24px">${TIERS.map(t=>`<div class="box"><h3>${t.name}, ${t.target}</h3><p class="meta" style="margin:0">${t.id==='refresh'?'Cushions, lighting, a lamp, decor and a plant. Ideal for one living room or bedroom.':'Everything in Refresh, plus a rug, curtains or blinds and a bigger statement piece.'}</p></div>`).join('')}</div>
- <div class="cols">${STYLES.map(st=>`<div class="pk"><span class="ph">${room(st.pal,2,false,st.name+' look')}</span><div class="cb"><h3>${st.name}</h3><span class="meta">${st.blurb}</span>
- <div class="pp"><div><span class="note">Refresh</span><b>${thb(calc(tmpl(st,'refresh')).price)}</b></div><div><span class="note">Cosy</span><b>${thb(calc(tmpl(st,'cosy')).price)}</b></div></div>
- <ul>${st.refresh.map(i=>`<li>${i[0]}${i[1]>1?' x'+i[1]:''}</li>`).join('')}</ul><span class="note">Cosy adds:</span><ul>${st.cosy.map(i=>`<li>${i[0]}${i[1]>1?' x'+i[1]:''}</li>`).join('')}</ul></div></div>`).join('')}</div>
+ <div class="cols" style="margin-bottom:24px">${TIERS.map(t=>`<div class="box"><h3>${t.name}, ${t.target}</h3><p class="meta" style="margin:0">${t.desc}</p></div>`).join('')}</div>
+ <div class="cols">${STYLES.map(st=>`<div class="pk"><span class="ph">${room(st.pal,2,false,st.name+' look')}${ph((PHOTOS.STYLE[st.id]||[])[0],st.name+' style room',700)}</span><div class="cb"><h3>${st.name}</h3><span class="meta">${st.blurb}</span>
+ <div class="pp p4">${TIERS.map(t=>`<div><span class="note">${t.name}</span><b>${thb(calc(tmpl(st,t.id)).price)}</b></div>`).join('')}</div>
+ <ul>${st.refresh.map(i=>`<li>${i[0]}${i[1]>1?' x'+i[1]:''}</li>`).join('')}</ul>${TIERS.slice(1).map(t=>`<span class="note">${t.name} adds:</span><ul>${(st[t.id]||[]).map(i=>`<li>${i[0]}${i[1]>1?' x'+i[1]:''}</li>`).join('')}</ul>`).join('')}</div></div>`).join('')}</div>
  <div class="box row" style="justify-content:space-between;margin-top:28px"><div><b>Want a package for your place?</b><br><span class="note">Send us a few photos on LINE and tell us which look you like.</span></div><a class="btn" href="#contact">Ask for a quote</a></div>
  <p class="note">Package prices are estimates for the mockup.</p>`;
 }
