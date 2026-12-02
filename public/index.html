@@ -223,16 +223,38 @@ footer .fine b{color:var(--ink)}
 .credit{position:absolute;right:10px;top:10px;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:3px 8px;border-radius:999px;text-decoration:none}
 .cat i{font-style:normal;font-size:24px;line-height:1;margin-bottom:4px}
 .gmap{border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;max-height:380px;margin-top:16px}.gmap iframe{width:100%;height:100%;border:0;display:block}
+
+/* v10 FindBangkokCondo-inspired layout */
+footer .in{grid-template-columns:1.4fr repeat(4,1fr)}
+.aisearch{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:16px;margin:22px 0 6px;max-width:640px;box-shadow:0 18px 40px -20px rgba(176,18,95,.45)}
+.aisearch .al{display:block;font-weight:600;margin:0 0 8px}
+.ai{display:flex;gap:8px}.ai input{flex:1;min-height:52px;font-size:16px;border-radius:14px}.ai button{border-radius:14px;padding:0 22px;white-space:nowrap}
+.ex{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}.exb{background:var(--soft);color:var(--deep);border:1px solid var(--line);min-height:32px;padding:4px 12px;font-weight:500;font-size:13px}
+.adv{font-size:14px;color:var(--deep);font-weight:600;text-decoration:none}
+.sh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 16px;margin:44px 0 14px}.sh h2{margin:0}
+.stc .chip{display:inline-flex;gap:8px;align-items:center}.stc .chip i{font-style:normal;background:var(--blush);color:var(--deep);border-radius:999px;padding:0 8px;font-size:12px}.stc .chip.z{opacity:.6}
+.card .loc{position:absolute;left:10px;bottom:10px;background:rgba(20,6,13,.7);color:#fff;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+.card .ct{font-size:17px;line-height:1.3}.card .spec{font-weight:500;color:var(--ink)}.card .sta{font-size:14px;color:var(--ink)}
+.card .cf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;padding-top:10px;border-top:1px solid var(--line)}.card .cf .price{margin:0}.card .vd{font-size:13px;color:var(--deep);font-weight:600;white-space:nowrap}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:44px}.strip>div{border-radius:18px;padding:22px;background:var(--soft);border:1px solid var(--line);display:grid;gap:6px;align-content:start}.strip p{margin:0 0 8px;color:var(--mut)}.strip .si{font-size:28px}.strip .btn{justify-self:start}
+.rv{grid-auto-columns:minmax(260px,320px)}.rvc{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg)}.rvc .stars{color:#e5a100}
+.line{margin:0 0 28px}.lh{position:relative;height:120px;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#f7a8cb,#b0125f);margin-bottom:12px}.lh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.lh b{position:absolute;left:16px;bottom:12px;color:#fff;font-size:22px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.crumb{font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;margin-bottom:12px}.crumb a{color:var(--deep);text-decoration:none}.crumb span:not(.ref){color:var(--ink)}.crumb .ref{margin-left:auto;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px}
+.box.sticky{position:sticky;top:96px}.box.sticky .price{font-size:26px;margin-bottom:6px}
+.msg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.msg .m{text-decoration:none;text-align:center;font-size:13px;font-weight:600;border-radius:10px;padding:8px;color:#fff}.m.line{background:#06c755}.m.wa{background:#25d366}.m.wc{background:#09b83e}.m.fb{background:#0866ff}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}.terms>div{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--soft);display:grid}.terms b{font-size:20px;color:var(--deep)}.terms span{color:var(--mut);font-size:14px}
+@media(max-width:900px){footer .in{grid-template-columns:1fr 1fr}.box.sticky{position:static}}
+@media(max-width:520px){.ai{flex-direction:column}.ai button{min-height:48px}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header><div class="hd">
   <a class="brand" href="#home">Bangkok <span>Homes</span></a>
   <div class="row tools" style="gap:8px"><div class="lang" role="group" aria-label="Language"><button type="button" data-lang-btn="en" lang="en">EN</button><button type="button" data-lang-btn="th" lang="th">ไทย</button><button type="button" data-lang-btn="zh" lang="zh">中文</button></div><select id="cur" aria-label="Currency" style="width:auto;min-height:40px;padding:6px 10px;font-size:14px"><option value="THB">฿ THB</option><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="CNY">¥ CNY</option></select><button id="mb" aria-expanded="false" aria-controls="nav">Menu</button></div>
   <nav id="nav">
-    <a href="#listings" data-v="listings">Listings</a>
+    <a href="#listings" data-v="listings">Find a home</a>
+    <a href="#stations" data-v="stations">BTS &amp; MRT</a>
     <a href="#buildings" data-v="buildings">Buildings</a>
-    <a href="#market" data-v="market">Market</a>
-    <a href="#cleaning" data-v="cleaning">Cleaning</a>
+    <a href="#reviews" data-v="reviews">Reviews</a>
     <a href="#about" data-v="about">About us</a>
     <a href="#contact" data-v="contact">Contact</a>
     <a href="#submit" data-v="submit" class="cta">List your property</a>
@@ -243,9 +265,10 @@ footer .fine b{color:var(--ink)}
 <script src="i18n.js"></script>
 <footer><div class="in">
   <div class="fb"><a class="brand" href="#home">Bangkok <span>Homes</span></a><p>Condos, houses and townhouses for rent and sale across Bangkok.</p><a class="btn line" href="#contact">Chat with us on LINE</a></div>
-  <div><h4>Explore</h4><a href="#listings">Listings</a><a href="#buildings">Buildings</a><a href="#market">Market</a><a href="#guides">Guides</a></div>
-  <div><h4>Services</h4><a href="#cleaning">Cleaning</a><a href="#submit">List your property</a></div>
-  <div><h4>Company</h4><a href="#about">About us</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a><a href="#credits">Photo credits</a><a href="#team">Team login</a> <span class="badge" id="nb"></span></div>
+  <div><h4>Popular areas</h4><a href="#listings" data-area="Asok">Asok</a><a href="#listings" data-area="Thonglor">Thonglor</a><a href="#listings" data-area="Ari">Ari</a><a href="#listings" data-area="Sathorn">Sathorn</a><a href="#listings" data-area="Rama 9">Rama 9</a><a href="#listings" data-area="On Nut">On Nut</a></div>
+  <div><h4>Explore</h4><a href="#listings">Find a home</a><a href="#stations">BTS &amp; MRT</a><a href="#buildings">Buildings</a><a href="#market">Market</a><a href="#guides">Guides</a></div>
+  <div><h4>Services</h4><a href="#cleaning">Cleaning</a><a href="#submit">List your property</a><a href="#about">About us</a></div>
+  <div><h4>Company</h4><a href="#reviews">Reviews</a><a href="#contact">Contact</a><a href="#credits">Photo credits</a><a href="#team">Team login</a> <span class="badge" id="nb"></span></div>
 </div><div class="in fine"><span>LINE: <b>@yourline</b> · Phone: <b>08X-XXX-XXXX</b></span><span>Contact details are placeholders.</span></div></footer>
 <a class="linefab" href="#contact" aria-label="Chat on LINE"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3 0 .7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.3 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg><span>LINE</span></a>
 <div class="toast" id="toast" role="status"></div>
@@ -606,8 +629,8 @@ const sizeLabel=i=>{const z=S.clean.sizes;return i===0?`Up to ${z[0][0]} m²`:i=
 const cpv=sqm=>{const z=S.clean.sizes;return (z.find(x=>(+sqm||0)<=x[0])||z[z.length-1])[1]};
 const cleanCalc=(sqm,f)=>{const cost=f.visits*cpv(sqm),price=Math.round(cost*(1+S.clean.markup/100)/50)*50;return {cost,price,profit:price-cost,per:price/f.visits}};
 function nav(v){document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));document.getElementById('nb').textContent=unlocked&&pending()||''}
-const card=(l,o)=>{const nd=o&&o.near?distTo(l,o.near):null;const from=Math.min(...STYLES.map(s=>calc(planFor(l,s.id,'refresh')).price));
- return `<a class="card" href="#property-${esc(l.id)}"><span class="ph">${photo(l)}<span class="tag">For ${l.deal==='rent'?'rent':'sale'}</span><span class="fav ${S.favs.includes(l.id)?'on':''}" role="button" tabindex="0" data-fav="${esc(l.id)}" aria-pressed="${S.favs.includes(l.id)}" aria-label="Save ${esc(l.title)}">${S.favs.includes(l.id)?'♥':'♡'}</span></span><span class="cb"><span class="price">${priceLabel(l)}</span><b>${esc(l.title)}</b><span class="meta">${esc(l.area)} · ${esc(l.type)} · ${bedsLabel(l)} · ${+l.baths||0} bath${l.sqm?' · '+esc(l.sqm)+' m²':''}${feats(l)}</span>${nd!=null?`<span class="meta" style="color:var(--ink)"><b>${kmLabel(nd)}</b> to ${esc(PL[o.near].n)}${walk(nd)}</span>`:''}${MK?`<span class="up">Makeover from ${thb(from)}</span>`:''}</span></a>`};
+const card=(l,o)=>{const nd=o&&o.near?distTo(l,o.near):null;const from=MK?Math.min(...STYLES.map(s=>calc(planFor(l,s.id,'refresh')).price)):0;const ns=nearest(l,'rail');
+ return `<a class="card" href="#property-${esc(l.id)}"><span class="ph">${photo(l)}<span class="tag">For ${l.deal==='rent'?'rent':'sale'}</span><span class="loc">${esc(l.area)}</span><span class="fav ${S.favs.includes(l.id)?'on':''}" role="button" tabindex="0" data-fav="${esc(l.id)}" aria-pressed="${S.favs.includes(l.id)}" aria-label="Save ${esc(l.title)}">${S.favs.includes(l.id)?'♥':'♡'}</span></span><span class="cb"><b class="ct">${esc(l.title)}</b><span class="spec">${bedsLabel(l)} · ${+l.baths||0} bath${l.sqm?' · '+esc(l.sqm)+' m²':''}</span>${ns&&nd==null?`<span class="sta">🚆 ${esc(ns.p.n)} · ${kmLabel(ns.d)}</span>`:''}${nd!=null?`<span class="sta"><b>${kmLabel(nd)}</b> to ${esc(PL[o.near].n)}${walk(nd)}</span>`:''}<span class="meta">${esc(l.type)}${feats(l)}</span><span class="cf"><span class="price">${priceLabel(l)}</span><span class="vd">View details →</span></span>${MK?`<span class="up">Makeover from ${thb(from)}</span>`:''}</span></a>`};
 
 // ---------- Places for "near" search. Coordinates are approximate. ----------
 // Rail lines. Stations with coordinates are anchors; the others are placed between them, so all positions are approximate.
@@ -643,7 +666,7 @@ function nearest(l,g){let best=null;for(const p of Object.values(PL))if(p.k===g)
 const placeOpts=sel=>PLACES.map(([g,a])=>`<optgroup label="${g}">${a.map(([id,n])=>`<option value="${id}" ${sel===id?'selected':''}>${n}</option>`).join('')}</optgroup>`).join('');
 
 // ---------- Filters shared by home and listings ----------
-const F0={q:'',deal:'',type:'',area:'',band:'',beds:'',maxb:'',saved:'',pets:'',duplex:'',fq:'',near:'',km:'5',yld:'',bus:'',sort:''};let F={...F0};
+const F0={q:'',deal:'',type:'',area:'',band:'',beds:'',maxb:'',saved:'',pets:'',duplex:'',fq:'',near:'',km:'5',yld:'',bus:'',sort:'',maxp:'',minsqm:''};let F={...F0};
 const ph=(f,alt,w)=>f?`<img src="${PHOTOS.url(f,w)}" alt="${esc(alt||'')}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'';
 const credit=f=>f?`<a class="credit" href="${PHOTOS.page(f)}" target="_blank" rel="noopener">Photo: Wikimedia Commons</a>`:'';
 const gmap=(ll,label)=>ll?`<div class="gmap"><iframe title="Map: ${esc(label)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${ll[0]},${ll[1]}&z=15&output=embed"></iframe></div><p class="note"><a href="https://www.google.com/maps/search/?api=1&query=${ll[0]},${ll[1]}" target="_blank" rel="noopener">Open in Google Maps</a> · Location is approximate.</p>`:'';
@@ -652,10 +675,26 @@ function coverFor(){if(F.area){const z=F.area.startsWith('z:')?F.area.slice(2):'
  if(F.bus)return [PHOTOS.BUS,'Bus '+F.bus,'Bus line'];return null}
 function nearestArea(p){return ''}
 function banner(){const c=coverFor(),el=document.getElementById('cover');if(!el)return;if(!c||!c[0]){el.hidden=true;el.innerHTML='';return}el.hidden=false;el.innerHTML=`${ph(c[0],c[1],1400)}<div class="cv"><span>${esc(c[2]||'')}</span><b>${esc(c[1])}</b></div>${credit(c[0])}`}
+// Turns a sentence like "2 bed condo near Asok under 25k, pets ok" into filters.
+function smartSearch(t){const lo=t.toLowerCase(),f={};
+ if(/\b(buy|sale|purchase|own)\b|ซื้อ|买/.test(lo))f.deal='sale';else if(/\b(rent|lease|monthly)\b|เช่า|租/.test(lo))f.deal='rent';
+ if(/townho|ทาวน์/.test(lo))f.type='Townhouse';else if(/condo|คอนโด|公寓/.test(lo))f.type='Condo';else if(/\bhouse\b|บ้าน|别墅/.test(lo))f.type='House+';
+ const b=lo.match(/(\d)\s*(?:\+\s*)?(?:bed|br\b|bedroom|ห้องนอน|室|房)/);if(/studio|สตูดิโอ|开间/.test(lo))f.beds='studio';else if(b)f.beds=/1\s*(bed|br)\s*(\+|plus)/.test(lo)?'1plus':b[1]>=3?'3':b[1];
+ const m=lo.match(/(?:under|below|max(?:imum)?|budget|up to|less than|ไม่เกิน|以下|预算)?\s*฿?\s*(\d[\d,.]*)\s*(k|m|mil|million|ล้าน|万)?\b/g);
+ if(m){let best=0;for(const x of m){const r=x.match(/(\d[\d,.]*)\s*(k|m|mil|million|ล้าน|万)?/);let n=parseFloat(r[1].replace(/,/g,''));const u=r[2]||'';if(u==='k')n*=1e3;else if(u==='万')n*=1e4;else if(u)n*=1e6;if(n>=3000&&n>best)best=n}if(best)f.maxp=String(Math.round(best))}
+ const sq=lo.match(/(\d+)\s*(?:sq\.?\s*m|sqm|m2|m²|ตร)/);if(sq)f.minsqm=sq[1];
+ if(/pet|dog|cat|สัตว์|宠物/.test(lo))f.pets='1';
+ const wb=w=>new RegExp('(^|[^a-z])'+w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^a-z])').test(lo);
+ const st=Object.values(PL).filter(p=>p.k==='rail').sort((a,b)=>b.n.length-a.n.length).find(p=>{const n=p.n.replace(/^(BTS|MRT|ARL) /,'').toLowerCase();return n.length>3&&wb(n)});
+ const ar=AREAS.slice().sort((a,b)=>b.length-a.length).find(wb);
+ if(ar)f.area=ar;else if(st){f.near=st.id;f.km='1.5'}
+ const pl=Object.values(PL).find(p=>p.k!=='rail'&&lo.includes(p.n.toLowerCase().split(' (')[0].replace(/ university$/,'').trim()));if(!f.area&&!f.near&&pl){f.near=pl.id;f.km='5'}
+ if(!Object.keys(f).length)f.q=t.trim();return f}
 function go(f){F={...F0,...f};if(location.hash==='#listings')route();else location.hash='listings'}
 function match(l){const q=F.q.toLowerCase(),b=BANDS.find(x=>x.id===F.band);
  if(F.near){const d=distTo(l,F.near);if(d==null||d>+F.km)return false}
  if(F.yld&&!(yld(l)>=+F.yld))return false;
+ if(F.maxp&&!(+l.price<=+F.maxp))return false;if(F.minsqm&&!(+l.sqm>=+F.minsqm))return false;
  if(F.bus&&!(l.bus||'').split(/[^0-9a-z-]+/i).map(x=>x.toLowerCase()).includes(F.bus.trim().toLowerCase()))return false;
  return (!F.saved||S.favs.includes(l.id))&&(!F.deal||l.deal===F.deal)&&(!F.type||(F.type==='House+'?['House','Townhouse'].includes(l.type):l.type===F.type))&&(!F.beds||(F.beds==='studio'?+l.beds===0:F.beds==='1'?+l.beds===1&&!l.plus:F.beds==='1plus'?+l.beds===1&&l.plus:+l.beds>=+F.beds))&&(!F.pets||l.pets)&&(!F.fq||l.quota==='Foreign quota')&&(!F.duplex||l.duplex)&&(F.maxb===''||+l.beds<=+F.maxb)
   &&(!F.area||(F.area.startsWith('z:')?zoneOf(l.area)===F.area.slice(2):l.area===F.area))&&(!b||(l.deal===b.deal&&l.price>=b.lo&&l.price<b.hi))
@@ -669,13 +708,18 @@ function vHome(){
  const st=STYLES[3];
  app.innerHTML=`<section class="hero"><div class="in"><div><h1>Find your next home in Bangkok</h1>
  <p>Condos, houses and townhouses for rent and sale across the city, near every BTS and MRT line. Every listing is checked with its owner.</p>
- <form class="psearch" id="hs"><div class="ptabs" role="group" aria-label="Rent or buy"><button type="button" data-deal="rent" aria-pressed="true">Rent</button><button type="button" data-deal="sale" aria-pressed="false">Buy</button></div>
- <div class="pf"><input id="hq" placeholder="Try Ari, condo, 2 bed…" aria-label="Search listings"><select id="ht" aria-label="Type"><option value="">Any type</option>${TYPES.map(t=>`<option>${t}</option>`).join('')}</select><select id="ha" aria-label="Area"><option value="">Any area</option>${ZONES.map(z=>`<optgroup label="${z.name}"><option value="z:${z.name}">All of ${z.name}</option>${z.areas.map(a=>`<option>${a}</option>`).join('')}</optgroup>`).join('')}</select><button>Search</button></div></form>
+ <form class="aisearch" id="hs"><label for="hq" class="al">Describe your ideal home in your own words</label><div class="ai"><input id="hq" placeholder="e.g. 2 bed condo near BTS Asok under 30k, pets ok" aria-label="Describe your ideal home"><button>Search</button></div>
+ <div class="ex">${['2 bed near Asok under 30k','Pet friendly condo in Ari','Studio near Chulalongkorn','House to buy in Bang Na'].map(x=>`<button type="button" class="exb" data-ex="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+ <a class="adv" href="#listings">Prefer filters? Use advanced search →</a></form>
  <ul class="trust"><li>Every listing approved by its owner</li><li>5 years in Bangkok real estate</li><li>Near every BTS and MRT line</li><li>Cleaning booked for you</li></ul></div>
  <div class="heroimg">${ph(PHOTOS.ZONE['City centre'],'Bangkok skyline',1200)}<div class="hcard"><b>${pub().length} homes</b><span>for rent and sale right now</span></div>${credit(PHOTOS.ZONE['City centre'])}</div></div>${SKY}</section>
+ <div class="sh"><h2>Featured homes</h2><div class="ptabs" role="group" aria-label="Rent or sale" id="ft"><button type="button" data-fd="rent" aria-pressed="true">For rent</button><button type="button" data-fd="sale" aria-pressed="false">For sale</button></div></div>
+ <div class="grid" id="feat"></div><div class="row" style="margin-top:16px"><a class="btn ghost" href="#listings" id="fall">View all</a></div>
+ <div class="sh"><h2>Search by BTS and MRT</h2><a href="#stations" class="adv">View all stations →</a></div>
+ <div class="chips stc">${['bts-asok','bts-phrom-phong','bts-thong-lo','bts-ekkamai','bts-on-nut','mrt-phra-ram-9','bts-ari','bts-siam','mrt-sukhumvit','bts-chong-nonsi'].filter(id=>PL[id]).map(id=>`<button class="chip" data-f="${esc(JSON.stringify({near:id,km:'1'}))}">${esc(PL[id].n)} <i>${count({near:id,km:'1'})}</i></button>`).join('')}</div>
  <h2>Popular neighbourhoods</h2><p class="lead">Every area in Bangkok, from Sukhumvit to the riverside.</p>
  <div class="rail">${AREAS.map(a=>`<button class="ptile" data-f="${esc(JSON.stringify({area:a}))}">${ph(PHOTOS.AREA[a],a,600)}<span class="pt"><b>${esc(a)}</b><small>${esc(zoneOf(a))} · ${count({area:a})} listings</small></span></button>`).join('')}</div>
- <h2>Live near BTS and MRT</h2><p class="lead">Condos within 1 km of the station.</p>
+ <p class="lead" style="margin-top:18px">Condos within 1 km of the station.</p>
  <div class="rail">${Object.keys(PHOTOS.STATION).map(n=>{const p=Object.values(PL).find(x=>x.n===n);return p?`<button class="ptile sm" data-f="${esc(JSON.stringify({near:p.id,km:'1'}))}">${ph(PHOTOS.STATION[n],n,500)}<span class="pt"><b>${esc(n)}</b><small>${esc(p.g)}</small></span></button>`:''}).join('')}</div>
  <h2>Browse by area</h2><p class="lead">Tap a zone on the map, or pick a neighbourhood.</p>
  <div class="amap"><div class="mapw">${MAP()}</div><div class="zones">${ZONES.map(z=>`<div class="zone"><div class="zc">${ph(PHOTOS.ZONE[z.name],z.name,600)}</div><h3>${fbtn({area:'z:'+z.name},'',`${z.name} <span class="note">(${count({area:'z:'+z.name})})</span>`)}</h3><div class="areas">${z.areas.map(a=>{const n=count({area:a});return fbtn({area:a},'ar'+(n?'':' z'),`${a}<i>${n}</i>`)}).join('')}</div></div>`).join('')}</div></div>
@@ -686,16 +730,15 @@ function vHome(){
  <h2>Studying or working in Bangkok?</h2><p class="lead">Find condos close to your university, school, station or favourite place.</p>
  <div class="cats">${[['chula','Near Chulalongkorn'],['mahidol','Near Mahidol'],['tu','Near Thammasat'],['ku','Near Kasetsart'],['swu','Near Srinakharinwirot'],['nist','Near NIST'],['bts-asok','Near BTS Asok'],['mrt-phra-ram-9','Near MRT Rama 9'],['iconsiam','Near ICONSIAM'],['jj','Near Chatuchak Market']].map(([id,n])=>fbtn({near:id,km:'5'},'cat',`<b>${n}</b><span>${count({near:id,km:'5'})} within 5 km</span>`)).join('')}</div>
  <form class="row" id="nf" style="margin-top:14px;max-width:720px"><select id="nfp" aria-label="Choose a place" style="flex:2 1 240px;width:auto">${placeOpts('chula')}</select><select id="nfk" aria-label="Distance" style="flex:1 1 120px;width:auto">${[1,2,3,5,10].map(k=>`<option value="${k}" ${k===5?'selected':''}>Within ${k} km</option>`).join('')}</select><button>Find condos</button></form>
- <h2>New listings</h2><div class="grid">${pub().slice(-6).reverse().map(card).join('')}</div>
- <div class="row" style="margin-top:16px"><a class="btn ghost" href="#listings">See all ${pub().length} listings</a></div>
  <h2>Condo buildings</h2><p class="lead">Facilities, parking, foreign quota and 5 years of prices for every building we list.</p><div class="grid">${S.buildings.slice(0,3).map(bCard).join('')}</div><div class="row" style="margin-top:16px"><a class="btn ghost" href="#buildings">All ${S.buildings.length} buildings</a></div>
  <div class="box row" style="justify-content:space-between;margin-top:20px"><div><b>Regular cleaning from ${thb(cleanCalc(30,S.clean.freq[2]).price)} a month</b><br><span class="note">Weekly, every 2 weeks or monthly. We book the cleaner for you.</span></div><a class="btn ghost" href="#cleaning">Cleaning plans</a></div>
- <h2>Own a property?</h2><div class="box row" style="justify-content:space-between"><div><b>List it with us.</b><br><span class="note">We check every listing, take good photos and handle viewings.</span></div><a class="btn" href="#submit">List your property</a></div>
+ <div class="strip"><div><span class="si">🏠</span><b>Own a condo or house?</b><p>List it with us. We check every listing, take good photos and handle viewings.</p><a class="btn" href="#submit">List your property</a></div><div><span class="si">📹</span><b>Can't come in person?</b><p>We can show you any home by video call on LINE before you decide.</p><a class="btn line" href="#contact">Book a video viewing</a></div><div><span class="si">✅</span><b>Checked with the owner</b><p>We only list a home after the owner says yes, and we confirm it is still free before every viewing.</p><a class="btn ghost" href="#guides">How renting works</a></div></div>
+ <div class="sh"><h2>What our clients say</h2><a href="#reviews" class="adv">Read all reviews →</a></div>${(()=>{const r=(S.reviews||[]).filter(x=>x.ok);return r.length?`<div class="rail rv">${r.map(x=>`<div class="rvc"><span class="stars">${'★'.repeat(+x.stars||5)}</span><p>${esc(x.text)}</p><b>${esc(x.name)}</b> <span class="note">${esc(x.kind||'')}</span></div>`).join('')}</div>`:`<div class="box">No reviews yet. <a href="#reviews">Be the first to leave one.</a></div>`})()}
  <p class="note" style="margin-top:20px">Listings, counts and photos are sample data for the mockup (photos: Unsplash).</p>`;
  const dm=app.querySelector('.ba2.demo');if(dm&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const inp=dm.querySelector('input'),set=v=>{dm.style.setProperty('--x',v+'%');inp.value=v};setTimeout(()=>set(82),500);setTimeout(()=>set(28),2200);setTimeout(()=>{set(50);setTimeout(()=>dm.classList.remove('demo'),1700)},3900);inp.addEventListener('pointerdown',()=>dm.classList.remove('demo'),{once:true})}
  bindMap();document.getElementById('nf').onsubmit=e=>{e.preventDefault();go({near:document.getElementById('nfp').value,km:document.getElementById('nfk').value})};
- const hs=document.getElementById('hs');let hdeal='rent';hs.querySelectorAll('[data-deal]').forEach(b=>b.onclick=()=>{hdeal=b.dataset.deal;hs.querySelectorAll('[data-deal]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
- hs.onsubmit=e=>{e.preventDefault();go({q:document.getElementById('hq').value,deal:hdeal,type:document.getElementById('ht').value,area:document.getElementById('ha').value})};
+ const hs=document.getElementById('hs'),hq=document.getElementById('hq');hs.onsubmit=e=>{e.preventDefault();go(smartSearch(hq.value))};hs.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{hq.value=b.dataset.ex;go(smartSearch(b.dataset.ex))});
+ const feat=d=>{document.getElementById('feat').innerHTML=pub().filter(l=>l.deal===d).slice(-6).reverse().map(card).join('');const a=document.getElementById('fall');a.textContent=d==='rent'?'View all homes for rent':'View all homes for sale';a.onclick=e=>{e.preventDefault();go({deal:d})};document.querySelectorAll('#ft [data-fd]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.fd===d))};feat('rent');document.querySelectorAll('#ft [data-fd]').forEach(b=>b.onclick=()=>feat(b.dataset.fd));
  app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>go(JSON.parse(b.dataset.f)));
 }
 const SKY=(()=>{let x=0,r='';const H=[22,34,18,46,28,60,24,38,70,30,20,44,26,52,32,18,40,24,36,56,28,20,42,30,24,48,20,34];for(const h of H){const w=20+(h*7)%16;r+=`<rect x="${x}" y="${70-h}" width="${w}" height="${h}" rx="2"/>`;if(h>50)r+=`<rect x="${x+w/2-1}" y="${70-h-10}" width="2" height="10"/>`;x+=w+3}return `<svg class="sky" viewBox="0 0 ${x} 70" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#e5007e" fill-opacity=".14">${r}</g><path d="M0,68 C${x*.25},60 ${x*.5},74 ${x},64 V70 H0Z" fill="#e5007e" fill-opacity=".25"/></svg>`})();
@@ -712,6 +755,7 @@ function vListings(){
  app.innerHTML=`<div class="cover" id="cover" hidden></div><h1>Listings</h1><p class="lead">Condos, houses and townhouses across Bangkok, each checked with its owner.</p>
  <div class="filters"><input id="fq" placeholder="Search keyword" value="${esc(F.q)}" aria-label="Search">
  <select id="fd" aria-label="Rent or sale"><option value="">Rent or sale</option><option value="rent">For rent</option><option value="sale">For sale</option></select>
+ <select id="fx" aria-label="Maximum budget"><option value="">Max budget</option>${[10000,15000,20000,30000,50000,80000,150000,3000000,5000000,10000000].map(v=>`<option value="${v}">Up to ${thb(v)}</option>`).join('')}</select><select id="fz" aria-label="Minimum size"><option value="">Min size</option>${[30,40,60,80,120].map(v=>`<option value="${v}">${v} m²+</option>`).join('')}</select>
  <select id="fa" aria-label="Area"><option value="">All areas</option>${ZONES.map(z=>`<optgroup label="${z.name}"><option value="z:${z.name}">All of ${z.name}</option>${z.areas.map(a=>`<option>${a}</option>`).join('')}</optgroup>`).join('')}</select>
  <select id="ft" aria-label="Type"><option value="">Any type</option><option value="House+">House or townhouse</option>${TYPES.map(t=>`<option>${t}</option>`).join('')}</select>
  <select id="fp" aria-label="Price"><option value="">Any price</option>${BANDS.map(b=>`<option value="${b.id}">${b.name}</option>`).join('')}</select>
@@ -722,7 +766,7 @@ function vListings(){
  <div class="chips" style="margin-top:-8px"><button class="chip ${F.pets?'on':''}" data-tg="pets" aria-pressed="${!!F.pets}">🐾 Pet friendly</button><button class="chip ${F.duplex?'on':''}" data-tg="duplex" aria-pressed="${!!F.duplex}">Duplex</button><button class="chip ${F.fq?'on':''}" data-tg="fq" aria-pressed="${!!F.fq}">Foreign quota</button></div>
  <div class="row" style="justify-content:space-between;margin-bottom:12px"><span id="cnt" class="meta"></span><div class="row"><button class="chip ${F.saved?'on':''}" id="sv" aria-pressed="${!!F.saved}">♥ Saved (${S.favs.length})</button><button class="ghost" id="clr">Clear filters</button></div></div>
  <div class="grid" id="grid"></div>`;
- [['fd','deal'],['fa','area'],['ft','type'],['fp','band'],['fb','beds']].forEach(([id,k])=>{const e=document.getElementById(id);e.value=F[k];e.onchange=()=>{F[k]=e.value;grid()}});
+ [['fd','deal'],['fa','area'],['ft','type'],['fp','band'],['fb','beds'],['fx','maxp'],['fz','minsqm']].forEach(([id,k])=>{const e=document.getElementById(id);e.value=F[k];e.onchange=()=>{F[k]=e.value;grid()}});
  const q=document.getElementById('fq');q.oninput=()=>{F.q=q.value;grid()};document.getElementById('clr').onclick=()=>{F={...F0};vListings()};[['fy','yld'],['fs','sort']].forEach(([id,k])=>{const e=document.getElementById(id);e.value=F[k];e.onchange=()=>{F[k]=e.value;grid()}});const fbus=document.getElementById('fbus');fbus.oninput=()=>{F.bus=fbus.value;grid()};
  const fn=document.getElementById('fn'),fk=document.getElementById('fk');fn.onchange=()=>{F.near=fn.value;grid()};fk.oninput=()=>{F.km=fk.value;document.getElementById('kml').textContent=F.km+' km';grid()};
  app.querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>{const k=b.dataset.tg;F[k]=F[k]?'':'1';b.classList.toggle('on',!!F[k]);b.setAttribute('aria-pressed',!!F[k]);grid()});document.getElementById('sv').onclick=()=>{F.saved=F.saved?'':'1';vListings()};grid();
@@ -736,13 +780,15 @@ const tierOf={};
 function vProperty(id){
  const l=S.listings.find(x=>x.id===id);if(!l){app.innerHTML='<div class="empty">This listing was not found. <a href="#listings">Back to listings</a></div>';return}
  const n=Math.max(3,(l.photos||[]).length);
- app.innerHTML=`<p><a href="#listings">← All listings</a> · <span class="note">${esc(zoneOf(l.area))}${zoneOf(l.area)?' › ':''}${esc(l.area)}</span>${l.status==='pending'?' · <b>Not published yet</b>':''}</p>
+ app.innerHTML=`<div class="crumb" role="navigation" aria-label="Breadcrumb"><a href="#home">Home</a> / <a href="#listings">Find a home</a> / <a href="#listings" data-ca="${esc(l.area)}">${esc(l.area)}</a> / <span>${esc(l.title)}</span><span class="ref">Ref ${esc(l.id.toUpperCase())}</span></div>${l.status==='pending'?'<p><b>Not published yet</b></p>':''}
  <div class="gal" id="gal" tabindex="0" aria-label="Photos">${Array.from({length:n},(_,i)=>`<span class="ph">${photo(l,i)}</span>`).join('')}</div>
  <div class="galnav"><button class="ghost" data-g="-1" aria-label="Previous photo">‹ Prev</button><button class="ghost" data-g="1" aria-label="Next photo">Next ›</button>${l.photos&&l.photos.length?'':`<span class="note">${l.source==='sample'?'Stock photos for the mockup, not this unit.':'Drawings stand in until the real photos are added.'}</span>`}</div>
  <div class="det" style="margin-top:20px"><div><h1>${esc(l.title)}</h1><div class="price">${priceLabel(l)}</div><div class="facts"><span>${esc(l.area)}</span><span>${esc(l.type)}</span><span>${bedsLabel(l)}</span><span>${+l.baths||0} bath</span>${l.sqm?`<span>${esc(l.sqm)} m²</span>`:''}${l.sqm?`<span>${thb(psm(l))} per m²${l.deal==='rent'?' /month':''}</span>`:''}${l.quota?`<span><b>${esc(l.quota)}</b></span>`:''}${l.duplex?'<span>Duplex</span>':''}${l.bus?`<span>🚌 Bus ${esc(l.bus)}</span>`:''}${l.pets?'<span>🐾 Pet friendly</span>':''}</div><p>${esc(l.desc)}</p>${(()=>{const it=['rail','uni','attr'].map(g=>[g,nearest(l,g)]).filter(x=>x[1]);return it.length?`<h3 style="margin-top:18px">Nearby</h3><div class="cols" style="gap:10px">${it.map(([g,x])=>`<div class="box" style="padding:12px 14px"><span class="note">Nearest ${g==='uni'?'university':g==='attr'?'attraction':'train station'}</span><br><b>${esc(x.p.n)}</b><br><span class="meta">${kmLabel(x.d)}${walk(x.d)}</span></div>`).join('')}</div><p class="note">Straight-line distances, approximate.</p>`:''})()}${gmap(llOf(l),l.title)}</div>
- <div class="box"><b>Interested in this property?</b><p class="note" style="margin:4px 0 10px">Message us on LINE and quote reference <b>${esc(l.id.toUpperCase())}</b>. Owner details are kept private.</p><a class="btn" href="#contact">Contact us</a>${bOf(l)?`<hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><b>${esc(bOf(l).name)}</b><p class="note" style="margin:4px 0 10px">${bOf(l).floors} floors · ${bOf(l).units} units · parking ${bOf(l).parking}% · foreign quota ${bOf(l).foreign>=49?'full':(49-bOf(l).foreign)+'% free'}</p><a class="btn ghost" href="#building-${esc(l.building)}">See the building</a>`:''}</div></div>
- ${areaInsight(l)}${extras(l)}<h2 style="margin-top:44px" ${MK?'':'hidden'}>Improvement plans</h2><p class="lead" ${MK?'':'hidden'}>Small touches that change the feel of the place. Each look comes in four sizes: Refresh (about ฿5,000), Cosy (about ฿10,000), Premium (about ฿25,000) and Signature (about ฿50,000).</p>
+ <div class="box sticky"><div class="price">${priceLabel(l)}</div><b>Interested in this home?</b><p class="note" style="margin:4px 0 10px">Quote reference <b>${esc(l.id.toUpperCase())}</b>. Owner details are kept private.</p><a class="btn" href="#contact" style="width:100%">Request a viewing</a><div class="msg"><a href="#contact" class="m line">LINE</a><a href="#contact" class="m wa">WhatsApp</a><a href="#contact" class="m wc">WeChat</a><a href="#contact" class="m fb">Messenger</a></div>${bOf(l)?`<hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><b>${esc(bOf(l).name)}</b><p class="note" style="margin:4px 0 10px">${bOf(l).floors} floors · ${bOf(l).units} units · parking ${bOf(l).parking}% · foreign quota ${bOf(l).foreign>=49?'full':(49-bOf(l).foreign)+'% free'}</p><a class="btn ghost" href="#building-${esc(l.building)}">See the building</a>`:''}</div></div>
+ ${l.deal==='rent'?`<h2>Rental terms</h2><div class="terms"><div><b>1 month</b><span>rent in advance</span></div><div><b>2 months</b><span>refundable deposit</span></div><div><b>No payment</b><span>before you have viewed the home</span></div></div><p class="note">Usual terms in Bangkok. The owner confirms the final terms.</p>`:''}
+ ${areaInsight(l)}${extras(l)}${(()=>{const m=pub().filter(x=>x.id!==l.id&&(x.area===l.area||zoneOf(x.area)===zoneOf(l.area))).slice(0,4);return m.length?`<h2>More homes in ${esc(l.area)} and nearby</h2><div class="grid">${m.map(x=>card(x)).join('')}</div>`:''})()}<h2 style="margin-top:44px" ${MK?'':'hidden'}>Improvement plans</h2><p class="lead" ${MK?'':'hidden'}>Small touches that change the feel of the place. Each look comes in four sizes: Refresh (about ฿5,000), Cosy (about ฿10,000), Premium (about ฿25,000) and Signature (about ฿50,000).</p>
  <div class="box" id="tb"></div><div id="plans"></div><section class="pl" id="cl"></section>`;
+ app.querySelectorAll('[data-ca]').forEach(a=>a.onclick=e=>{e.preventDefault();go({area:a.dataset.ca})});
  const gal=document.getElementById('gal');
  app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>gal.scrollBy({left:+b.dataset.g*gal.clientWidth*.9,behavior:'smooth'}));
  gal.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();gal.scrollBy({left:(e.key==='ArrowRight'?1:-1)*gal.clientWidth*.9,behavior:'smooth'})}};
@@ -1245,7 +1291,11 @@ function vSettings(){
 
 function vCredits(){app.innerHTML=`<h1>Photo credits</h1><p class="lead">Area and station photos come from Wikimedia Commons and are used under their free licences (mostly Creative Commons BY-SA). Tap a photo's name to see its author and licence.</p>
  <div class="grid">${PHOTOS.all().map(([f,used])=>`<a class="card" href="${PHOTOS.page(f)}" target="_blank" rel="noopener"><span class="ph" style="aspect-ratio:16/10">${ph(f,used[0],500)}</span><div class="cb" style="padding:12px 14px"><b style="font-size:14px;word-break:break-word">${esc(f)}</b><br><span class="note">Used for: ${esc(used.join(', '))}</span></div></a>`).join('')}</div>`}
-const V={credits:vCredits,home:vHome,listings:vListings,buildings:vBuildings,market:vMarket,...(MK?{makeovers:vMakeovers}:{}),cleaning:vCleaning,about:vAbout,guides:vGuides,reviews:vReviews,contact:vContact,submit:vSubmit};
+function vStations(){app.innerHTML=`<h1>Search by BTS and MRT</h1><p class="lead">Pick a station to see homes within walking distance. Numbers show homes within 1 km.</p>
+ ${RAIL.map(([ln,st])=>`<section class="line"><div class="lh">${ph(PHOTOS.LINE[ln],ln,900)}<b>${esc(ln)}</b>${credit(PHOTOS.LINE[ln])}</div><div class="chips stc">${st.map(([id,n])=>{const c=count({near:id,km:'1'});return `<button class="chip${c?'':' z'}" data-f="${esc(JSON.stringify({near:id,km:'1'}))}">${esc(n.replace(/^(BTS|MRT|ARL) /,''))} <i>${c}</i></button>`}).join('')}</div></section>`).join('')}
+ <p class="note">Station locations are approximate. Distances are straight-line.</p>`;
+ app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>go(JSON.parse(b.dataset.f)))}
+const V={stations:vStations,credits:vCredits,home:vHome,listings:vListings,buildings:vBuildings,market:vMarket,...(MK?{makeovers:vMakeovers}:{}),cleaning:vCleaning,about:vAbout,guides:vGuides,reviews:vReviews,contact:vContact,submit:vSubmit};
 const TV={team:vTeam,inbox:vInbox,agent:vAgent,bookings:vBookings,settings:vSettings};
 function route(){
  const h=location.hash.slice(1)||'home';app.onclick=null;app.removeAttribute('data-noi18n');
@@ -1261,6 +1311,7 @@ document.addEventListener('click',favT,true);document.addEventListener('keydown'
 {const c=document.getElementById('cur');c.value=CUR;c.onchange=()=>{CUR=c.value;try{localStorage.setItem('bkk-cur',CUR)}catch(e){}const y=scrollY;route();scrollTo(0,y);if(CUR!=='THB')toast(`Prices shown in ${CUR} at ${FX.rates[CUR]} THB, rate of ${FX.asOf}. Approximate.`)};
  fetch('https://baanscope.com/api/fx').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.rates&&j.rates.USD>0){FX.rates=j.rates;FX.asOf=j.asOf||FX.asOf;if(CUR!=='THB')route()}}).catch(()=>{})}
 document.getElementById('mb').onclick=e=>{const n=document.getElementById('nav'),o=n.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)};
+document.addEventListener('click',e=>{const a=e.target.closest('footer [data-area]');if(a){e.preventDefault();go({area:a.dataset.area})}});
 addEventListener('hashchange',route);route();
 }
 </script>
